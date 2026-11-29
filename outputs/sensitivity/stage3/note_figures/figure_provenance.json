@@ -1,0 +1,21 @@
+{
+  "input_sha256": {
+    "singular_values_summary.csv": "4054e0f033688019ca8b57214e4cb10b6af664641205a1148c6482d0bb21767d",
+    "finite_difference_summary.csv": "d80f9696b6fa103fec1024445e8fb5b0dd944851cb5a6397ccf5801b11f82b34",
+    "stage2_overlap_summary.csv": "d51d3a4d1566cf278487f8ac03d7b450bc14a10047b8afa92971d1a731a0bc9f",
+    "normalized_profiles.csv": "fd093464421b152583f4c71fcc9d32a40df6050e404bf565d90e59b24d378c64",
+    "singular_values.csv": "2bd925e848e4d09b8436f0edbf70e46197a0d0305eb7d8c4c26b434b420ad18c",
+    "manifest.json": "2a28c1230a206df6ffc450fa155bdc3a19e46e47ed239ea8de7b247c8a86cfe2"
+  },
+  "script_sha256": "9ada0e67e7fa8c448fcf2ff5fd93144b840977a781c3d81156803d81bc1037f2",
+  "matplotlib_version": "3.10.9",
+  "figure_size_inches": [
+    7.05,
+    3.65
+  ],
+  "png_dpi": 220,
+  "font_family": "Arial",
+  "minimum_font_size_points": 9,
+  "aggregation": "reads existing summaries without recomputing statistics",
+  "cohort_size": 20
+}

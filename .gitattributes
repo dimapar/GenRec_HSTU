@@ -1,0 +1,5 @@
+# Preserve original artifact bytes and recorded SHA-256 values.
+outputs/sensitivity/stage3/** -text -whitespace
+outputs/sensitivity/stage3/**/*.pdf binary
+outputs/sensitivity/stage3/**/*.png binary
+outputs/sensitivity/stage3/**/*.npy binary

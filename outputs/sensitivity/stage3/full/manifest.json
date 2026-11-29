@@ -1,0 +1,523 @@
+{
+  "status": "complete",
+  "mode": "full",
+  "fingerprint": {
+    "checkpoint_sha256": "8a839a41f4d743a93c0b53ed1265b104040cc89566beb7adbe578aa922a81798",
+    "candidate_ids_sha256": "637594e0df42f2046ed5cf4eee9add6145e9a35c9e7ea5df5f56cb95ffdf4db8",
+    "cohort": [
+      {
+        "user_index": 12,
+        "user_id": 13,
+        "history_length": 107,
+        "input_sha256": "3e2c5ac8ef8b5cf0e52fb5f5c44593595197389821d334fb747ba54bb259b985"
+      },
+      {
+        "user_index": 15,
+        "user_id": 16,
+        "history_length": 34,
+        "input_sha256": "1ccef000754f84b6aba36f5eec8af96cd84db789434702542e9008f6139b1637"
+      },
+      {
+        "user_index": 16,
+        "user_id": 17,
+        "history_length": 200,
+        "input_sha256": "5903e5cf2907cf95d7dde52bbce9107ca94f57a7084a129a5c24367b67cd6215"
+      },
+      {
+        "user_index": 44,
+        "user_id": 45,
+        "history_length": 200,
+        "input_sha256": "fd863d6359a34feae9d815338d89e71187e104f6c0dd6efdce9d12677345b1b8"
+      },
+      {
+        "user_index": 47,
+        "user_id": 48,
+        "history_length": 200,
+        "input_sha256": "32dcf1153238f857ffdebae50d92b33c5eab4331bb48520f04bedbd29614b3ce"
+      },
+      {
+        "user_index": 52,
+        "user_id": 53,
+        "history_length": 200,
+        "input_sha256": "73c33405a3be09aba3650ef3950d72d35d2af6f8a68cdb9e1b69a4b00a9459ef"
+      },
+      {
+        "user_index": 57,
+        "user_id": 58,
+        "history_length": 200,
+        "input_sha256": "8f4fcd5ea1202332b0340a9a14570e84551c773303a9223fb8a983cccbfbf59d"
+      },
+      {
+        "user_index": 71,
+        "user_id": 72,
+        "history_length": 42,
+        "input_sha256": "7261b8720e2b89b42ab8c92a7161badbf148f4aaa0c4cc5c54600706c1f83d17"
+      },
+      {
+        "user_index": 111,
+        "user_id": 112,
+        "history_length": 59,
+        "input_sha256": "84f6ff4a4c629fb4535f523d33a3ba0526fd28e1aa60fcb1b057b1ac9a6b4800"
+      },
+      {
+        "user_index": 114,
+        "user_id": 115,
+        "history_length": 37,
+        "input_sha256": "716f9ac7951cdfae4369f29579398ec382af99373a00222534f81dc54d80d0ac"
+      },
+      {
+        "user_index": 125,
+        "user_id": 126,
+        "history_length": 50,
+        "input_sha256": "bdb80e6d090a1a29262b9b714836528af6c650708110db39d8ac0fbfbbc53e76"
+      },
+      {
+        "user_index": 140,
+        "user_id": 141,
+        "history_length": 22,
+        "input_sha256": "5f2ec2285f57114f6904f1179735e60385557e6e99041d80194f8be9203b23c5"
+      },
+      {
+        "user_index": 216,
+        "user_id": 217,
+        "history_length": 19,
+        "input_sha256": "8c08f304859a7c656ae73e886a5fc0c5b7570144407498661f25a5940774fb2b"
+      },
+      {
+        "user_index": 279,
+        "user_id": 280,
+        "history_length": 49,
+        "input_sha256": "d8de8974babc164db8726ad008e53405f200599f0dec082e4bcd89be2326ce08"
+      },
+      {
+        "user_index": 302,
+        "user_id": 303,
+        "history_length": 200,
+        "input_sha256": "49dab9c497e267646fb78d3f8a5def3cae4a3f8ed8345919684db1dff63e8acc"
+      },
+      {
+        "user_index": 327,
+        "user_id": 328,
+        "history_length": 61,
+        "input_sha256": "3934345e8fd702c0b7ffa9fb8a71d0d72b9f1d2ff6bfc0135ab4b533ffcc8367"
+      },
+      {
+        "user_index": 346,
+        "user_id": 347,
+        "history_length": 98,
+        "input_sha256": "a71725e1159e3a80b13f952ebaa41a96e2241157c407f4975a06acd8709da97b"
+      },
+      {
+        "user_index": 377,
+        "user_id": 378,
+        "history_length": 38,
+        "input_sha256": "da6446aae59cd05d9cf4aeccf81ead80b9a5d4d2f3a9a5bc455363eb99a21ae6"
+      },
+      {
+        "user_index": 379,
+        "user_id": 380,
+        "history_length": 137,
+        "input_sha256": "24e7b04b34af480a9e005887a0440d6293a7f3c11d7b58bab3d2ad79317cff05"
+      },
+      {
+        "user_index": 456,
+        "user_id": 457,
+        "history_length": 200,
+        "input_sha256": "a1439215568c73448d3c27619c1afc8a73d90e6e6e4c2e49f71fd84398836e9d"
+      }
+    ],
+    "cohort_seed": 42,
+    "direction_seed": 42003,
+    "relative_steps": [
+      0.1,
+      0.03,
+      0.01,
+      0.003,
+      0.001,
+      0.0003,
+      0.0001,
+      3e-05,
+      1e-05
+    ],
+    "eligible_users": 500
+  },
+  "cohort": [
+    {
+      "user_index": 12,
+      "user_id": 13,
+      "history_length": 107,
+      "input_sha256": "3e2c5ac8ef8b5cf0e52fb5f5c44593595197389821d334fb747ba54bb259b985"
+    },
+    {
+      "user_index": 15,
+      "user_id": 16,
+      "history_length": 34,
+      "input_sha256": "1ccef000754f84b6aba36f5eec8af96cd84db789434702542e9008f6139b1637"
+    },
+    {
+      "user_index": 16,
+      "user_id": 17,
+      "history_length": 200,
+      "input_sha256": "5903e5cf2907cf95d7dde52bbce9107ca94f57a7084a129a5c24367b67cd6215"
+    },
+    {
+      "user_index": 44,
+      "user_id": 45,
+      "history_length": 200,
+      "input_sha256": "fd863d6359a34feae9d815338d89e71187e104f6c0dd6efdce9d12677345b1b8"
+    },
+    {
+      "user_index": 47,
+      "user_id": 48,
+      "history_length": 200,
+      "input_sha256": "32dcf1153238f857ffdebae50d92b33c5eab4331bb48520f04bedbd29614b3ce"
+    },
+    {
+      "user_index": 52,
+      "user_id": 53,
+      "history_length": 200,
+      "input_sha256": "73c33405a3be09aba3650ef3950d72d35d2af6f8a68cdb9e1b69a4b00a9459ef"
+    },
+    {
+      "user_index": 57,
+      "user_id": 58,
+      "history_length": 200,
+      "input_sha256": "8f4fcd5ea1202332b0340a9a14570e84551c773303a9223fb8a983cccbfbf59d"
+    },
+    {
+      "user_index": 71,
+      "user_id": 72,
+      "history_length": 42,
+      "input_sha256": "7261b8720e2b89b42ab8c92a7161badbf148f4aaa0c4cc5c54600706c1f83d17"
+    },
+    {
+      "user_index": 111,
+      "user_id": 112,
+      "history_length": 59,
+      "input_sha256": "84f6ff4a4c629fb4535f523d33a3ba0526fd28e1aa60fcb1b057b1ac9a6b4800"
+    },
+    {
+      "user_index": 114,
+      "user_id": 115,
+      "history_length": 37,
+      "input_sha256": "716f9ac7951cdfae4369f29579398ec382af99373a00222534f81dc54d80d0ac"
+    },
+    {
+      "user_index": 125,
+      "user_id": 126,
+      "history_length": 50,
+      "input_sha256": "bdb80e6d090a1a29262b9b714836528af6c650708110db39d8ac0fbfbbc53e76"
+    },
+    {
+      "user_index": 140,
+      "user_id": 141,
+      "history_length": 22,
+      "input_sha256": "5f2ec2285f57114f6904f1179735e60385557e6e99041d80194f8be9203b23c5"
+    },
+    {
+      "user_index": 216,
+      "user_id": 217,
+      "history_length": 19,
+      "input_sha256": "8c08f304859a7c656ae73e886a5fc0c5b7570144407498661f25a5940774fb2b"
+    },
+    {
+      "user_index": 279,
+      "user_id": 280,
+      "history_length": 49,
+      "input_sha256": "d8de8974babc164db8726ad008e53405f200599f0dec082e4bcd89be2326ce08"
+    },
+    {
+      "user_index": 302,
+      "user_id": 303,
+      "history_length": 200,
+      "input_sha256": "49dab9c497e267646fb78d3f8a5def3cae4a3f8ed8345919684db1dff63e8acc"
+    },
+    {
+      "user_index": 327,
+      "user_id": 328,
+      "history_length": 61,
+      "input_sha256": "3934345e8fd702c0b7ffa9fb8a71d0d72b9f1d2ff6bfc0135ab4b533ffcc8367"
+    },
+    {
+      "user_index": 346,
+      "user_id": 347,
+      "history_length": 98,
+      "input_sha256": "a71725e1159e3a80b13f952ebaa41a96e2241157c407f4975a06acd8709da97b"
+    },
+    {
+      "user_index": 377,
+      "user_id": 378,
+      "history_length": 38,
+      "input_sha256": "da6446aae59cd05d9cf4aeccf81ead80b9a5d4d2f3a9a5bc455363eb99a21ae6"
+    },
+    {
+      "user_index": 379,
+      "user_id": 380,
+      "history_length": 137,
+      "input_sha256": "24e7b04b34af480a9e005887a0440d6293a7f3c11d7b58bab3d2ad79317cff05"
+    },
+    {
+      "user_index": 456,
+      "user_id": 457,
+      "history_length": 200,
+      "input_sha256": "a1439215568c73448d3c27619c1afc8a73d90e6e6e4c2e49f71fd84398836e9d"
+    }
+  ],
+  "git_head": "304a79be8f378770495a2f116f7d917ed09e6879",
+  "git_branch": "codex/stage3-embedding-jacobians",
+  "checkpoint": "logs/train/runs/baseline/checkpoints/epoch_097.ckpt",
+  "source_files_sha256": {
+    "src/generative_recommenders_pl/scripts/run_embedding_sensitivity.py": "c92c1250fbaa6a50b2207fed52d8c1be13e98ad6c2822e6b8bdeb7a1762b0b74",
+    "src/generative_recommenders_pl/scripts/embedding_sensitivity.py": "69213b4a8a658f6e69b576cf0e20bc00ac6880794b7dcd5664aa8f25e5fbb0bb",
+    "src/generative_recommenders_pl/models/utils/inference.py": "b531a27de3d7d039d9b9a4f4f085e07097a0d12f48962d8e1770a5e8a565dfbf",
+    "src/generative_recommenders_pl/models/sequential_encoders/hstu.py": "5fec226e3d934bdf54f6dc1c0cdb41f291005eda4e75fb1c89a8b20340c1e042",
+    "src/generative_recommenders_pl/models/utils/ops.py": "0948629fe3bc0611781ece6d4c570b3c2072467ff4e1620af68cad4a24aebf02",
+    "src/generative_recommenders_pl/models/preprocessors/learnable_positional_embedding.py": "e60d73724e94f3d7f37b2c337cd6ef5b44815f97831bd6c62248e2a9fc1ce27d",
+    "src/generative_recommenders_pl/models/postprocessors/postprocessors.py": "69641d7c31847cb5233ddd22e7f317d977451cce6f3a911129d914442b46b0d0"
+  },
+  "unexpected_checkpoint_keys": [],
+  "environment": {
+    "python": "3.10.3",
+    "torch": "2.14.0+cu132",
+    "numpy": "1.26.4",
+    "cuda": "13.2",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5060"
+  },
+  "input_files_sha256": {
+    "tmp/ml-1m/sasrec_format.csv": "172eb42e9aa96dd51af124b5443f50bf75c6472de19bf55a9664ffce26067734",
+    "tmp/processed/ml-1m/movies.csv": "b3e0fb4562ea89c213d1c819f1d97e612d25bd54fb4abab201e6ff73d6b8415d"
+  },
+  "derivative_dtype": "float64",
+  "inference_dtype": "float32",
+  "tf32": false,
+  "deterministic_algorithms": true,
+  "relative_steps": [
+    0.1,
+    0.03,
+    0.01,
+    0.003,
+    0.001,
+    0.0003,
+    0.0001,
+    3e-05,
+    1e-05
+  ],
+  "direction_seed_formula": "42003 + user_index",
+  "normalization": "raw input; built-in L2 hidden/candidates; no temperature; Euclidean J norms",
+  "centering": "subtract mean over all 3883 movie outputs",
+  "protected_files_before": {
+    "logs/train/runs/baseline/checkpoints/epoch_097.ckpt": "8a839a41f4d743a93c0b53ed1265b104040cc89566beb7adbe578aa922a81798",
+    "outputs/robustness/stage1/ml1m_hstu_robustness.csv": "d6638e8db4f5376d9805185726cd8926d8f010af84502d9ea4982be3edfa6235",
+    "outputs/robustness/stage1/robustness_note.md": "ab152eef15ede7941a518b24440cc677d609892dc108cafc232a0a0c4a109a66",
+    "outputs/robustness/stage1/robustness_note.pdf": "2e33157c1fc69a4bbe96257fd1888141e93cea648c00658ecdd9749d1d4f4f34",
+    "outputs/robustness/stage1/plots/mean_js_divergence_by_position.svg": "dbcbc4bc2cc3e2026b7e01c2c40695565b0c571182bff7002b6f29cd3f5f4ab3",
+    "outputs/robustness/stage1/plots/mean_topk_overlap_by_history_length.svg": "0182192f6891c156cf04f84eeb9abf8ab0140de8b0b63c82ce341b710637a5ab",
+    "outputs/robustness/stage1/plots/mean_topk_overlap_by_position.svg": "10b51fa145787f2be1d7fdfb9cb7eef0d76c6e66b0b2aa0d0445c2d957db12df",
+    "outputs/robustness/stage1/plots/robustness_plots.html": "e4b1897309abf281a0e5423d068ea363f7f6f5eaa7b65246dd2a07ca62187d0a",
+    "outputs/robustness/stage1/plots/robustness_plots.pdf": "870c0d4a7fb1c7bcdf9d1489d9b5703c52f13103cb5c3a8548af35a5e8d8d576",
+    "outputs/robustness/stage1/plots/robustness_summary.md": "f23df470c84e60c6d3cb731392c6d3e4c3fae5425a95ca6b29333254424c9938",
+    "outputs/robustness/stage1/plots/robustness_summary_by_history_length.csv": "3ed643ac15c87f38fe6268cbfcd5e758954fde135f447b94ee13964336be3fe0",
+    "outputs/robustness/stage1/plots/robustness_summary_by_position.csv": "49b5756eae4715e2083eeab073d515632614e7c744e638045edd0c64400f368a",
+    "outputs/robustness/stage1/plots/topk_overlap_boxplot_by_position.svg": "a83625c276fb984016e743e14ffd0d3a4df895d4cac447f1dc7fd83b8729ed22",
+    "outputs/robustness/stage1/plots/topk_overlap_distribution_by_position.svg": "00233a07a83bf8271b96bece6ac8e7ea2c5cd69e82bf8706350bc7358f73874c",
+    "outputs/robustness/stage2/analysis_metadata.json": "377c6883907183888b2566a03cbaa430fe506bd34bedcd8fbccc3d58d2512494",
+    "outputs/robustness/stage2/analysis_validation.json": "575bbfc5383cea70801da28f22bf77c847eba4451fe4735fcde0f07a70042439",
+    "outputs/robustness/stage2/controlled_note.md": "5497f067f1ddcbf427bf779c0a7e33b523836c7ee4f780e295b8140190ae374c",
+    "outputs/robustness/stage2/controlled_note.pdf": "0370c5151816e4b2641b3ba83bc61e56655beefd03ffdb0528a2c36239c05cd5",
+    "outputs/robustness/stage2/controlled_results.csv": "0e33fa464ab08dd050c169f9148ac368103857d0d03d3fb659da2b810db59f1f",
+    "outputs/robustness/stage2/inference_audit.json": "32b707e50af8c3410d2515f6a585cf701a76323b87aa32d8d753d41030342927",
+    "outputs/robustness/stage2/manifest.json": "0d6a182b5e7dde861f583f4fb77f687474204868cb5e71f6bfb6fbb9ab8d7322",
+    "outputs/robustness/stage2/mask_only_results.csv": "ff2e7b92a9eed4d4e7c94041ec25ac837e52d3dfdf1540aa6c52b25fcc5c888a",
+    "outputs/robustness/stage2/paired_mask_differences_legacy.csv": "f055c9542c77ff36da1dd61d95f65faae4d1a1127f10207b2e8027fe51a28bb5",
+    "outputs/robustness/stage2/paired_mask_differences_tail.csv": "13475fb222edb5523f81e804f76e7c671ea53555997bd71c728dddaa9f353aea",
+    "outputs/robustness/stage2/reference_reproduction.csv": "d6638e8db4f5376d9805185726cd8926d8f010af84502d9ea4982be3edfa6235",
+    "outputs/robustness/stage2/summary_legacy_positions.csv": "f83af9b68d547a38a07f15c68a0e52597e0e735a1d36544a1d817120174c8727",
+    "outputs/robustness/stage2/summary_mask_only_legacy.csv": "ba26264e9e61239f9960cd00dccedaeb486ae983fd18743c1945f225e98e94b0",
+    "outputs/robustness/stage2/summary_mask_only_tail.csv": "7143b59a3a26191ee30eec4cce4b73a2167f66a70fad7160532c4003b8c2ca00",
+    "outputs/robustness/stage2/summary_tail_positions.csv": "baf4bbd012797130098b712b9d10609cffa11d3d0b223d19744e090f2eb92e53",
+    "outputs/robustness/stage2/tail_contrasts.csv": "670d9aafa6772d826f3633825cddb81a1b85cafe1a66cfbfa6301bdd1aec7998",
+    "outputs/robustness/stage2/test_results.xml": "38c24c01e669af00d24be121cbb8ef7aa5e5ca4052789b64687e09ded6ecb0a6",
+    "outputs/robustness/stage2/timestamp_changed_buckets_legacy.csv": "f6b43d7c5b7eb35bb86c80383ba0c555601614fb99f8a136f9449847f01f533f",
+    "outputs/robustness/stage2/timestamp_changed_buckets_tail.csv": "ae637e306bff1a79682f61eae6376ef390969ff199c203fd8e2d47c4af65e76a",
+    "outputs/robustness/stage2/timestamp_diagnostics_legacy.csv": "91b1fbdbf00414d653ef34b6e27ffe6696bf446482012d11e5f7c31b45847b7d",
+    "outputs/robustness/stage2/timestamp_diagnostics_tail.csv": "b04d56a11d6ab052aeed30f006871d1b8598b493d8811f8d59193474ba390add",
+    "outputs/robustness/stage2/.idea/modules.xml": "39b424e0e5a652d224da680b1019ed9481e662b8812a9862edef33085caacead",
+    "outputs/robustness/stage2/.idea/stage2.iml": "a334fc692d753db149a3f77168c46441b57f33e1b6ad97aa7f1b3baf2f015823",
+    "outputs/robustness/stage2/.idea/vcs.xml": "ded400540d88aa359788c096f4fdc16c47daa077930d4da4d3cda91fdc1f0cca",
+    "outputs/robustness/stage2/.idea/workspace.xml": "acbc8ef3bcc778c5c55cf282dd218d906d503b40ebda8fca8a9ab8ec1d9db369",
+    "outputs/robustness/stage2/.idea/inspectionProfiles/profiles_settings.xml": "6172c5997eeb3cd19c9ca2b5b97d6e2983cdd1fa60b2460d7bbb74055edcaa46",
+    "outputs/robustness/stage2/controlled_hydra/.hydra/config.yaml": "a7596cf5dd537e97e1b8340a5c3dd03e87dbf4c35707b434c54643191d5b5df0",
+    "outputs/robustness/stage2/controlled_hydra/.hydra/hydra.yaml": "c67b0833f9554d08a5b75c53209909f0f7aaa38e1435b51ceefe560a5c2ae6c5",
+    "outputs/robustness/stage2/controlled_hydra/.hydra/overrides.yaml": "5112687dbba4075496b131213ab519184105ca32d251f1d7c86d1e8274b16c7a",
+    "outputs/robustness/stage2/plots/controlled_plots.html": "c41485364eec58a9cebc0d87f223a2a898e209bd7f86f4d865a0af44dfca676d",
+    "outputs/robustness/stage2/plots/legacy_js_divergence.pdf": "5caf13234663bb31b038f93f5287af248ac48cd4805823155cf88ccd60b02c14",
+    "outputs/robustness/stage2/plots/legacy_js_divergence.png": "46d965541fa971788aa1b2763af483f9f1c133a4fc9adf31e68429f134ebcf6d",
+    "outputs/robustness/stage2/plots/legacy_js_divergence.svg": "7e6f42e3b542cb3a31cc029768cf738d982a62cb441ed8e9df48b32c9b1470f2",
+    "outputs/robustness/stage2/plots/legacy_top1_changed.pdf": "3fbb1a34e4f532f593b9dead76ed018cecfcfe5d669f6f5f70908fdefd59f7f2",
+    "outputs/robustness/stage2/plots/legacy_top1_changed.png": "b7a3fcde699b92e305104c365442268da2964a5dcc1d175bb4c33d3b8dede062",
+    "outputs/robustness/stage2/plots/legacy_top1_changed.svg": "031a1a7c6d44cef16629d301108190b1754b78b86d419b8377c1320edc181a37",
+    "outputs/robustness/stage2/plots/legacy_topk_overlap.pdf": "d00abc42fda0844b564eef26608f57dad0ee6aabf195c4742c4e1f2dddb00ab0",
+    "outputs/robustness/stage2/plots/legacy_topk_overlap.png": "512ca40f07877df44ef9aec5530c91dc63ff9ca91672ecf9797c70d9609d9112",
+    "outputs/robustness/stage2/plots/legacy_topk_overlap.svg": "5b60014dda9c79e696b27da87cdb45c8acc6a9fde2ed13db8c344ef97796494e",
+    "outputs/robustness/stage2/plots/mask_only_tail_js.pdf": "72825835f6df34c756ec4d3068d50ae617690c293810f12036a0494dda29f070",
+    "outputs/robustness/stage2/plots/mask_only_tail_js.png": "080749e6d25626763569fb4127827febfa0841fae9ae67781025a73e989c79ce",
+    "outputs/robustness/stage2/plots/mask_only_tail_js.svg": "1886d12b4fac1935ee5faa43f38efbf2cf1eefbb3fb0580f66adaca8808ee280",
+    "outputs/robustness/stage2/plots/stage2_plots.html": "6c03ecfb6eb17f9951f9a08215a702ab5702546b80f49dc79aeac35645df7749",
+    "outputs/robustness/stage2/plots/tail_js_divergence.pdf": "96da791203b37c6c965ae0ae28e384b9d96708e4c15a02e79024814ac8af077e",
+    "outputs/robustness/stage2/plots/tail_js_divergence.png": "7766461baca011771d3879acb3fdcc332cfc9ae2126e137207ecbfce68d8f907",
+    "outputs/robustness/stage2/plots/tail_js_divergence.svg": "bb659be60fca4b4847eb05bed43b8473468abf825fad7081e974cd6277d9f1fc",
+    "outputs/robustness/stage2/plots/tail_top1_changed.pdf": "6c83aca0a3634f02da184d41615904d839a15ae8fbeec77d37328128fb052670",
+    "outputs/robustness/stage2/plots/tail_top1_changed.png": "298ced4746ba188e5fbbdb92df705f28044af19180aa7f0806f1ab0fe05de4d4",
+    "outputs/robustness/stage2/plots/tail_top1_changed.svg": "fb66ac8462787842378650521a6916d827822d407e23f0fb944e04ce4a6bd2f6",
+    "outputs/robustness/stage2/plots/tail_topk_overlap.pdf": "4b3b3388b5e817c80f5ae9d229b065ea194720b281532b55c4bd543622b04675",
+    "outputs/robustness/stage2/plots/tail_topk_overlap.png": "481f405545a3f35dcfce9b11c309c33605e9eb09639a4b2eddc0f9a4d9ea9298",
+    "outputs/robustness/stage2/plots/tail_topk_overlap.svg": "d53212fc22a32d2218a7607c14705832c07e4cd50402102713d5a5fdee3a0f7b",
+    "outputs/robustness/stage2/plots/timestamp_bucket_coverage.pdf": "a7116fdbfd73018879bb41789d387569b6c14f76def77563884f7e5fc18f655b",
+    "outputs/robustness/stage2/plots/timestamp_bucket_coverage.png": "4f94126e2bd97d4c54e19267b848cc052706daf73cb569e9e30f4fd12cffe8a0",
+    "outputs/robustness/stage2/plots/timestamp_bucket_coverage.svg": "0952e63b980a26a8862be85b13b8ed519e0c8687c263dee585b15151f1aa6c75",
+    "outputs/robustness/stage2/plots/timestamp_tail_js_divergence.pdf": "245c6b74f3d47d03ddc1c3720159cbeb49990ddc85f670d0286e6a3b398c634c",
+    "outputs/robustness/stage2/plots/timestamp_tail_js_divergence.png": "0f88fdc8123759687998294fc497f81c4464641d0d3a1865e61e70b78dcd2e5f",
+    "outputs/robustness/stage2/plots/timestamp_tail_js_divergence.svg": "8002f0ded456536c16907285e0806865a23e9f6ae2aa7da9788eadb6f3eaddec",
+    "outputs/robustness/stage2/plots/timestamp_tail_top1_changed.pdf": "c1e21b29dcab97fc9ab6266b7e685ca90398fcbb60d2a455e306634d7045a371",
+    "outputs/robustness/stage2/plots/timestamp_tail_top1_changed.png": "b4c6a61fc169a95718bef15fc3435f4be2074ab7022f47e197ea10b5d786cff5",
+    "outputs/robustness/stage2/plots/timestamp_tail_top1_changed.svg": "9120b480a940b72904419827577f93ff298c3458cd1cad42c291bb75dfec67eb",
+    "outputs/robustness/stage2/plots/timestamp_tail_topk_overlap.pdf": "63e28414e762a8bbbea2ffefb2152791397d440bb2f81d3638af2171ce951a6e",
+    "outputs/robustness/stage2/plots/timestamp_tail_topk_overlap.png": "980a90ced661867fbb5a4aa1500502b50e7258868ebd819a00649269bf7380ba",
+    "outputs/robustness/stage2/plots/timestamp_tail_topk_overlap.svg": "1382c4584f0e75476bc4555c8a4df04d0a58a2f01d23390deaa7c967f9683d07",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy.csv": "067db3bc570c8dfb6c6239f8409ba665a7789fe92451169e7b347828665b0fc7",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy_js_divergence.pdf": "0de60c2ae03b4a64e698e743bd12a19b7618f541fa17e798afb1c3788de5a40f",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy_js_divergence.png": "46d965541fa971788aa1b2763af483f9f1c133a4fc9adf31e68429f134ebcf6d",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy_js_divergence.svg": "7e6f42e3b542cb3a31cc029768cf738d982a62cb441ed8e9df48b32c9b1470f2",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy_top1_changed.pdf": "e56e5cf6bb56ead4e97b8c4bb40fe6481dd8611c1202aae1208a6ceb9fccad85",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy_top1_changed.png": "b7a3fcde699b92e305104c365442268da2964a5dcc1d175bb4c33d3b8dede062",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy_top1_changed.svg": "031a1a7c6d44cef16629d301108190b1754b78b86d419b8377c1320edc181a37",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy_topk_overlap.pdf": "1c1d95249f549e3c8c31dd838f0b83689d408e3af9e34dd8640da8356bc13e9a",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy_topk_overlap.png": "512ca40f07877df44ef9aec5530c91dc63ff9ca91672ecf9797c70d9609d9112",
+    "outputs/robustness/stage2/plots/masking/comparison_legacy_topk_overlap.svg": "5b60014dda9c79e696b27da87cdb45c8acc6a9fde2ed13db8c344ef97796494e",
+    "outputs/robustness/stage2/plots/masking/comparison_tail.csv": "ecb37e470c1f2e65c5949574ae3174c2b25991a4811b9968a176296df29c0351",
+    "outputs/robustness/stage2/plots/masking/comparison_tail_js_divergence.pdf": "00d91f77226deaec00590ae93e6125a07371461574f00022c6c93f118b591d23",
+    "outputs/robustness/stage2/plots/masking/comparison_tail_js_divergence.png": "339ccceb97f73217558eb7d184ca24b15feacf586c6e0426cb7a060bfa62b0f7",
+    "outputs/robustness/stage2/plots/masking/comparison_tail_js_divergence.svg": "d9080f068206ca0c1208f08822a083aebcc1dff7e5ed3217a633b84b5135967d",
+    "outputs/robustness/stage2/plots/masking/comparison_tail_top1_changed.pdf": "77894c0bcb6f5faaa134c94de15e1feac1eef383b8b49eb754e172d4196dcb49",
+    "outputs/robustness/stage2/plots/masking/comparison_tail_top1_changed.png": "be4ce5d507dd1cff9f9827c5bd3f85605cbcb16465c2ee0d0edfe7fa237f5a85",
+    "outputs/robustness/stage2/plots/masking/comparison_tail_top1_changed.svg": "dce6a9fea5b41ccf9fef161359198eebf789812b25e2b3cdb73eced8319107d5",
+    "outputs/robustness/stage2/plots/masking/comparison_tail_topk_overlap.pdf": "20d2510734fe866839b769b26e4ec45cffa566c792a75f045dcb69b463a7d50b",
+    "outputs/robustness/stage2/plots/masking/comparison_tail_topk_overlap.png": "39abb626315c9ebd206873d8fd3e08b740960867aa7a082348c46836ae051fa2",
+    "outputs/robustness/stage2/plots/masking/comparison_tail_topk_overlap.svg": "f6b6261b5ff2c04e8ade4635f8c7255155c3f7337390cf7bdac1bc330fc39f81",
+    "outputs/robustness/stage2/plots/masking/difference_legacy.csv": "ebc1b1b4a738a981cefb58d20548c6137cd0f874936fa1e0c589048c2643e09e",
+    "outputs/robustness/stage2/plots/masking/difference_legacy_js_divergence.pdf": "0f489ff2a415471edb5e476e92d3c46e4096a8469f3cb872166116fb9dba59a1",
+    "outputs/robustness/stage2/plots/masking/difference_legacy_js_divergence.png": "808425cc179e767052eeff98ef645ea592b7544dabbd72a20e9d82cd832a9f3d",
+    "outputs/robustness/stage2/plots/masking/difference_legacy_js_divergence.svg": "d90c35a4731e2fb3120d161d593d7037de047d29a2000e25a98f543941aa383a",
+    "outputs/robustness/stage2/plots/masking/difference_legacy_top1_changed.pdf": "4acf2e7e877c7053cd42a6a75e2b5aba5c95d02048963f5da6c577f3e7403358",
+    "outputs/robustness/stage2/plots/masking/difference_legacy_top1_changed.png": "a0f7f530056f4592cc5e3e6460e2b85dbef153193d20f4cef45c820e8f3bb9b2",
+    "outputs/robustness/stage2/plots/masking/difference_legacy_top1_changed.svg": "1cac89edc190c4351b11605bb017e7788a5ed30485ba899224fce12d904862c4",
+    "outputs/robustness/stage2/plots/masking/difference_legacy_topk_overlap.pdf": "e3606cbbcfeb994d68fd8e01a939bf1bfc2b93303814d69f317a861e7c570d9e",
+    "outputs/robustness/stage2/plots/masking/difference_legacy_topk_overlap.png": "16cb4f62a09848295b8c4d14d5f47b7c2a38f775123be67aec7117ffcac5bb5d",
+    "outputs/robustness/stage2/plots/masking/difference_legacy_topk_overlap.svg": "9cdecd3fb22a2c29dc79f81129b7bded62e16a02b73b3b52f90557781ffb42a3",
+    "outputs/robustness/stage2/plots/masking/difference_tail.csv": "efc74d1fff4ea879a785a062c5d29ea08da95ebff4e980af68c16190c34c1bf7",
+    "outputs/robustness/stage2/plots/masking/difference_tail_js_divergence.pdf": "6453d0e94ed9192b9dd28348dd5efdceaa4f201e6f9813efee1fba08c03bca29",
+    "outputs/robustness/stage2/plots/masking/difference_tail_js_divergence.png": "470752b18967382e8fd05743188ad141931929615ad24c58f17728eaf710f833",
+    "outputs/robustness/stage2/plots/masking/difference_tail_js_divergence.svg": "ab9a4253d7239cac3f319dc0b66f315e4ee032ca134b1031a045e05138c671f5",
+    "outputs/robustness/stage2/plots/masking/difference_tail_top1_changed.pdf": "ef49142f21b8d6397a6bc053630eda4a2a2e8bc29c5a695973635c04bd66e993",
+    "outputs/robustness/stage2/plots/masking/difference_tail_top1_changed.png": "4c2ac98356f357aa86f91acde37413e77daecff4307c775aff7d6afe6c307aff",
+    "outputs/robustness/stage2/plots/masking/difference_tail_top1_changed.svg": "4e767c2593c286a67885de3c9f0a74e06a3a0fe4788bc485d9b7bd00b05033f7",
+    "outputs/robustness/stage2/plots/masking/difference_tail_topk_overlap.pdf": "f866513af5deaae2358f1fd90f11846ad42eae8793abbcad057148a57f270fe0",
+    "outputs/robustness/stage2/plots/masking/difference_tail_topk_overlap.png": "94a1ac36dc8acf6bb2727b2482a1f5554aecdea4bd62702282eea48699ce823c",
+    "outputs/robustness/stage2/plots/masking/difference_tail_topk_overlap.svg": "ab4dd08d3febc7c59eca81c85fcddfc07448a290e6501fd69e0b7eea91cc27d7",
+    "outputs/robustness/stage2/plots/masking/masking_plots.html": "576ac2160cbd548c89ec3532c6759ee2eb283be72b33058d8bf51a630c095b05",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy.csv": "03466cb053e122e0f41e8ccf7b5cd733e179cc9a3ceacc7c708633c9de548b8c",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy_js_divergence.pdf": "2d75ef234e47dce78d404d0b905cd04057c4b686acb6ca727be5513bed5de973",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy_js_divergence.png": "2a924b4a96d0bf1b068595102b987feb51512b70026bbaaea49e5fe6af864f02",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy_js_divergence.svg": "db07904724a370551993ed359c5ec04419c4ec22bb35505a99f3e8bb5b002e3a",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy_top1_changed.pdf": "3ca2b69405009d57ae01fb1369e46aed5c67753c765f78b7cf571c9f2b15753e",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy_top1_changed.png": "93d20f177689a670ff269131d10908e84a911cb021adeb35036a1831314d1b1f",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy_top1_changed.svg": "bf08a2c856a34e69caa6f024abc519c1a3f2c8a845ed94afe39fb565e8c1cce3",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy_topk_overlap.pdf": "7c0b238fb47f1bf0b044ce629f7dc62fb92d5b427920562cfbcc5ecb2136afba",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy_topk_overlap.png": "6b901150397c8def03eb597aa11c5bf51c7dafef8222f42f4077b304063bee75",
+    "outputs/robustness/stage2/plots/masking/mask_only_legacy_topk_overlap.svg": "66011a54a6b5e6086a713fe2c8f9813b5bd008bec4b911a666b683e001696c28",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail.csv": "8837a4f2a531eaadc58810bf7c1274e87ea854fe96779973afca53a53fab2ee4",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail_js_divergence.pdf": "6a394943f8dd63b322f39b6717635d349c6fba00e70a76ace88d945d11b040fb",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail_js_divergence.png": "81c6b1697c9512a32d76e92cbb1ba404d2416ee820439be20f159055324901f3",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail_js_divergence.svg": "e259b4c1685d3549626806632c0da926aa0d332efd0cbf75a433cc450fc94659",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail_top1_changed.pdf": "50c804744d654f237dedce26243498d22075b67388324f1f8bb219866ed35e3c",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail_top1_changed.png": "496c5ea598fb98c0d448c62dce36dc63f16f5a82e8611dd8b6df0a5800128476",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail_top1_changed.svg": "aa82662a355d99397be94cc154c90893f90c9036a1745e823935ddc50ec9bda7",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail_topk_overlap.pdf": "b420880c2388b3d7c0436bc7c512bcc65370485cd9a510b190e53c617296e85f",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail_topk_overlap.png": "a6e457a8830f502d40f373058d42a2b764eefb33513c592ec26aa7a8807b0419",
+    "outputs/robustness/stage2/plots/masking/mask_only_tail_topk_overlap.svg": "5e731c0d98052843c6b50b7dd850943e2d62c7fc204c72790b253f83db9144bb",
+    "outputs/robustness/stage2/plots/tail_sensitivity/last_minus_penultimate.csv": "6ea15b15e87f02fdeea42d1b6e49365345f2b17d8d33298a22f77881ec087c28",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_by_user.csv": "b6ed5774f170d1dd4bea7b4387679661a89efc60074e1bbcc5264ed79c6db438",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_js_divergence.pdf": "ea369d6c3eb15e1c0355a7b31f6de5b3f659fc0a15a5e75277a9ee200a1f41d7",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_js_divergence.png": "fd637f3be72b8b935d68d89c0acdbcec5ae1f51a9ea8ee0568805529bf69c0b5",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_js_divergence.svg": "a54fd8c70a4686a6d4d9eb20813aeca85405b1ad5fb1275fea70a1648dc86ee2",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_metadata.json": "ab23c1d7206380a75151f9313a787f6a08777aefccffc37437a6f66ae39b1508",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_summary.csv": "3312e8b7ce35d9fe7f323cbe2b18cdda35493de19761e7731f566f3565c2c55c",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_top1_changed.pdf": "ae3695398573b13ebe08e171c50571c70681531031773bc8cb84af651fa78f93",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_top1_changed.png": "57348ce06f8022331b6fe042b44355d0d72310ecbf2ae0d6aed8912ef91b9cf1",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_top1_changed.svg": "d2d21abf1560f2fd2224832d39ed135813b2ed425259f440d299ff0debc1eb95",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_topk_overlap.pdf": "4c944ba3278a442161be408848ec052ce5709963e57f1f01ab8d6b9c7d613168",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_topk_overlap.png": "e89ccb683af12847a53745ba5a7578c05bf5818f909721b841318d70bb10ef1f",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_impact_topk_overlap.svg": "5b60fbc2d7e7b004018267046ae7b4c1f97ca4092e395d3950f79606cce2818a",
+    "outputs/robustness/stage2/plots/tail_sensitivity/tail_sensitivity_plots.html": "3f4469e5430f75201d207a5224ad9fe0f3506aa4206a0703e410b5b4d168ffdb",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_by_user.csv": "3871b39788f5f00248da8ec6f47b9a099e48e19a8a56814d7192afe1fc510e09",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_js_divergence.pdf": "e56f73e31b5e93a0a972ceea8c8bbeaa99ef985d673168114ed6b7ec17a339cb",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_js_divergence.png": "5a98c738ccdaab8054e758f61cda1e2718a5408c27884aa1a3b7a66cf14d0437",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_js_divergence.svg": "bde43ad67d5bbb70c5ce7e2c19f9a5b16d3df8f9b50f229d6dc84d572a3df8ff",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_metadata.json": "6345b64dd2710bc55505b62d22f67354860b818cef2ca7ff0e9874c8f57f98a5",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_plots.html": "22e814bb030f98a3ecb0e9863f0cf7f226bfc3d0309566165393af4638b87782",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_summary.csv": "a7c49c75e3f52edbf80b96d39d134ac6fcb3498f8eca3ed4814605fb36ee7dcf",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_top1_changed.pdf": "124a0895eea4a613fab3c93d3a46c75bae48466d14e2fbfd050ee1beb0735e6d",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_top1_changed.png": "df750b01404f71a0e95f866620ba8c079607bf5cedf96b48ef9cac40a4915aa9",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_top1_changed.svg": "ff2438c69c31a8ebc06e6e9cee4415f07d76e5754482b72a46e826baf6158562",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_topk_overlap.pdf": "37671cfa43dfd3a733e1796554d77c0d86be9cd3f70d8c1a5b79dcc0254f4285",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_topk_overlap.png": "eac4661fea54874822658ad9e646eada9821a7f6a88be646083ed9beaa3f3c43",
+    "outputs/robustness/stage2/plots/timestamps/averaged_impact_topk_overlap.svg": "12105e22a9f895853f7d65904e03a7f9740cef61ca0bb8a6e2814ec534ac29ba",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_js_divergence.pdf": "0276a72072a02fcead12c09fc59bfa182ede9effbe6e96dd1c25b316dd63ceed",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_js_divergence.png": "efb332abe8c72095696f6afb6feefc18a17325bb7ee030ea8f231c856916c340",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_js_divergence.svg": "b9bd2617f8943e4590d6e16063a921f20f4f558f768765f55bb57dc6f7205675",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_summary.csv": "7086529ee42ddae30709381fdb439d085a344059917da6ecd299c9b895119332",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_top1_changed.pdf": "e8f4ceb724e9784a3f259236012a8c53853913231ae09e3c4f1f867200409fef",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_top1_changed.png": "29a8b096888d8e09d131cb032c895ea7144aa97ecb261e236df6ad7ce6b0889b",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_top1_changed.svg": "6dd7abc795e043b14c8b08229e117c179df0fa1d933401623eae8083e148b441",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_topk_overlap.pdf": "1597e0ae38649397bf84176faf42f7e6926414ae21923bdb5b52da28ef7a33de",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_topk_overlap.png": "f9023a1933f1f9d19738068e0d92fa3a9b7e9153d6475aadc03bcbcca683ce9a",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_legacy_topk_overlap.svg": "394a97fb4370d38b42ed042258586f4223c5aae0beff39a9ba3d6b5e1abe4b1f",
+    "outputs/robustness/stage2/plots/timestamps/timestamp_plots.html": "9ab5c331b0eeb54180cb12126762f1836363eac5de3a21e82a77144e44597955",
+    "outputs/robustness/stage2/reproduction_hydra/.hydra/config.yaml": "8576e07f7b50b6468d2229a1398ce2432327b7bcab4a5a037c5a5a115ce77785",
+    "outputs/robustness/stage2/reproduction_hydra/.hydra/hydra.yaml": "98d01336e10fc84f4560994fd639426173b8d51ff4862d7b903ace74c5457b85",
+    "outputs/robustness/stage2/reproduction_hydra/.hydra/overrides.yaml": "f65ac70e0f7dc1755a1a826f97be3aacf2a79c6907686b5d7c6763e460fd7937"
+  },
+  "validation_directory": "outputs/sensitivity/stage3/validation_v1",
+  "validation_summary_sha256": "33043eb49e167906da3f2ea163b792d3b9e124872b8a225508738fdf5ce42865",
+  "elapsed_seconds": 52.51734090000173,
+  "protected_files_unchanged": true,
+  "output_files_sha256": {
+    "candidate_embeddings_t.npy": "345735ce9ace35665886bf6de900c3e25929ecb45c43f9d35cc5b426b2e324ce",
+    "candidate_ids.json": "dd6d223fd72ec7ef281fecf58c49116edb4899249a951ad0094d75ab6f10a366",
+    "float32_vs_float64.csv": "f68bee658e97aadb40e5511587f6cc14539b9173f5ef2ac88e6321592a5194e0",
+    "inference_parity.csv": "644ff650c97a58b0e30c6627fcea688fd2d623e68debf8255c6b471af3e2ee5d",
+    "method.md": "577337b7dfbbdf7f71904fdcdd67346dace47a10fcde3faf2df198bd7a23134e",
+    "singular_values.csv": "2bd925e848e4d09b8436f0edbf70e46197a0d0305eb7d8c4c26b434b420ad18c",
+    "jacobians/user_0012.npz": "8b25e9e08b4a1b5b833f1f1bd1ec1ef2854a09fa4fe866c4e14507b8611b00f2",
+    "jacobians/user_0015.npz": "d70aee5e0d0d83458c2289edc849ce4c3ff653c37e32ebf2f4289a2c69b0a297",
+    "jacobians/user_0016.npz": "506e181c8c71cd8d7d3ef1adc5d6d39d5751565931d39a48f1bcc4aff468a470",
+    "jacobians/user_0044.npz": "7edcc3d53c010d818bf5b32ab0a5b008bcd97194f42575b87c4f4fb2a7369ccd",
+    "jacobians/user_0047.npz": "ec25ad8459496f7f216cddbd2c70417af7a7e0e0725cae7f2bf2cf096e931a78",
+    "jacobians/user_0052.npz": "4a26b739593e455cdbae629c77df1cc2a3ef1edfe402fd6b5d89829ef332dc7b",
+    "jacobians/user_0057.npz": "a748ac20f49fcc6fbd4b16c97b6cfd7edf7487026fbbdbdd1c90a0cdb91eee64",
+    "jacobians/user_0071.npz": "dea6772f93ad7445ad0f6c463d736216103f34d70331ba92ccdf27d3fcfe0e7b",
+    "jacobians/user_0111.npz": "606efe5fee03f01b39f5ee798d085362322e514b2e5a86b7468bf952af5fc0ea",
+    "jacobians/user_0114.npz": "a90db92daf48c657fb24978a3162835acaffa0bbeae08da991a8b578a5e6b0d3",
+    "jacobians/user_0125.npz": "68c4fdbac4b545d46c4a442a56395f436fde51ce442f32351e4ef6b548233d99",
+    "jacobians/user_0140.npz": "b5608b9ac3c5e665a21aa102f8f3b6a0a89675242d245c07977388d1f4336762",
+    "jacobians/user_0216.npz": "6c6a80d8f1cbf9bb06bbb3837ea71c66b308454f52d44aa74c720842e8505fe5",
+    "jacobians/user_0279.npz": "89b7e81e14823e83346993e34fd488094ffb23f0e1b1dc5f365644af202579ed",
+    "jacobians/user_0302.npz": "5cc5eeb909b4c0e641d415f7d2266d3961ac4dd60348e2d7a158ed79be9c6d5b",
+    "jacobians/user_0327.npz": "baf1b1b9896e303e25ac76b3078a27b88fcddefb949850b3d65641d49c0e409f",
+    "jacobians/user_0346.npz": "4bb406d2fc332aae3b8a2397847b396d6dacd21cb7fefc2f3bf2a291648609f2",
+    "jacobians/user_0377.npz": "59ffe3acf782f2afb1e5d9e4b58c2e993b01b5bfaeae76d62fe6860cc00331d5",
+    "jacobians/user_0379.npz": "85845e75b11bc4985c5e28ac6910ea2ace1ddf5722075358742b99b42b44763b",
+    "jacobians/user_0456.npz": "0a58a97db4c5829cfebedb543d7f1297498b59af8fe087055f9589609da5efe4"
+  }
+}

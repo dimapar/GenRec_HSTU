@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "float32": {
+    "passed": true,
+    "finite": true,
+    "threshold": 0.05,
+    "directions_checked": 48,
+    "failed_directions": [],
+    "worst_best_raw_relative_error": 0.0011502268025651574,
+    "worst_best_centered_relative_error": 0.0011524574365466833,
+    "median_best_centered_relative_error": 0.00024208239483414218
+  },
+  "float64": {
+    "passed": true,
+    "finite": true,
+    "threshold": 0.0001,
+    "directions_checked": 48,
+    "failed_directions": [],
+    "worst_best_raw_relative_error": 1.5484317561303819e-09,
+    "worst_best_centered_relative_error": 1.549878871040108e-09,
+    "median_best_centered_relative_error": 3.381561240501631e-10
+  },
+  "validation_users": [
+    {
+      "user_index": 216,
+      "user_id": 217,
+      "history_length": 19,
+      "input_sha256": "8c08f304859a7c656ae73e886a5fc0c5b7570144407498661f25a5940774fb2b"
+    },
+    {
+      "user_index": 346,
+      "user_id": 347,
+      "history_length": 98,
+      "input_sha256": "a71725e1159e3a80b13f952ebaa41a96e2241157c407f4975a06acd8709da97b"
+    },
+    {
+      "user_index": 456,
+      "user_id": 457,
+      "history_length": 200,
+      "input_sha256": "a1439215568c73448d3c27619c1afc8a73d90e6e6e4c2e49f71fd84398836e9d"
+    }
+  ],
+  "inference_exact_all_users": true
+}

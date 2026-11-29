@@ -1,0 +1,70 @@
+{
+  "status": "complete",
+  "model_called": false,
+  "old_files_modified": false,
+  "input_hashes": {
+    "controlled_results.csv": "0e33fa464ab08dd050c169f9148ac368103857d0d03d3fb659da2b810db59f1f",
+    "mask_only_results.csv": "ff2e7b92a9eed4d4e7c94041ec25ac837e52d3dfdf1540aa6c52b25fcc5c888a",
+    "manifest.json": "0d6a182b5e7dde861f583f4fb77f687474204868cb5e71f6bfb6fbb9ab8d7322"
+  },
+  "source_hash_comparison": {
+    "src/generative_recommenders_pl/scripts/run_robustness.py": {
+      "recorded_sha256": "fd3824d9bc4b1e49868ff17c8780c1a7048588989e5eaf28c72ccf8b4632c7c3",
+      "current_sha256": "5caf5b7e60f0df44db99b89b9fa4f3757bb82eb7c7b381260a8a0183e58889c8",
+      "raw_matches": false,
+      "lf_normalized_matches": false,
+      "default_output_path_restored_sha256": "fd3824d9bc4b1e49868ff17c8780c1a7048588989e5eaf28c72ccf8b4632c7c3",
+      "default_output_path_only_change": true,
+      "js_unchanged_from_historical": true,
+      "current_js_function_sha256": "f4236746fb24eb7bde56acfbda298c58b7da557f56b8ace0c5928ee7790c17e6"
+    },
+    "src/generative_recommenders_pl/scripts/controlled_robustness.py": {
+      "recorded_sha256": "d93783e83178b9eaea56205ee12cec45fe37da8b4bf8f3a1ef9964ebbf3c0158",
+      "current_sha256": "eca2eb4ef55806dab515d663d6ec19c56663b39c4ed311f84f3186af9d06b62c",
+      "raw_matches": false,
+      "lf_normalized_matches": true
+    },
+    "src/generative_recommenders_pl/scripts/run_controlled_robustness.py": {
+      "recorded_sha256": "861c695ef67d5cdc50d57232f0d7cabf867faaa4547c0f8a4fcf6f78683527bd",
+      "current_sha256": "b380afcee44daa85cc46a9d1258a3cd386b377c5f7ffa310df306199e9c2c954",
+      "raw_matches": false,
+      "lf_normalized_matches": true
+    },
+    "src/generative_recommenders_pl/scripts/audit_robustness.py": {
+      "recorded_sha256": "aa398a23428ae843aa0def5076204c8956c8b4fd0a47ff4add3060871b203f9a",
+      "current_sha256": "4131d77be8f3bb1142f192b31f65efd17415c26f41bf3f8ba3240d90566f2869",
+      "raw_matches": false,
+      "lf_normalized_matches": true
+    },
+    "src/generative_recommenders_pl/models/utils/inference.py": {
+      "recorded_sha256": "762ddda7404fad7652ffc57fad28ade8bc57762ca62424675b0e69b689066098",
+      "current_sha256": "b531a27de3d7d039d9b9a4f4f085e07097a0d12f48962d8e1770a5e8a565dfbf",
+      "raw_matches": false,
+      "lf_normalized_matches": true
+    },
+    "src/generative_recommenders_pl/models/utils/features.py": {
+      "recorded_sha256": "818d3d4db3b19d9390a32e195672f0ef587567f7cc4713d7563532b3ddc5277e",
+      "current_sha256": "818d3d4db3b19d9390a32e195672f0ef587567f7cc4713d7563532b3ddc5277e",
+      "raw_matches": true,
+      "lf_normalized_matches": false
+    },
+    "src/generative_recommenders_pl/models/sequential_encoders/hstu.py": {
+      "recorded_sha256": "5fec226e3d934bdf54f6dc1c0cdb41f291005eda4e75fb1c89a8b20340c1e042",
+      "current_sha256": "5fec226e3d934bdf54f6dc1c0cdb41f291005eda4e75fb1c89a8b20340c1e042",
+      "raw_matches": true,
+      "lf_normalized_matches": false
+    }
+  },
+  "rows": 164928,
+  "mask_only_rows": 41232,
+  "unique_time_perturbations": 41232,
+  "time_last_rows": 3000,
+  "time_last_zero_count": 1155,
+  "time_last_clipped_count": 2775,
+  "time_last_full_count": 225,
+  "unchanged_time_buckets_rows": 18065,
+  "unchanged_buckets_max_js": 4.477598191860553e-15,
+  "averaging": "replacement repeats first within user, then users; timestamp mask duplicates removed; six shifts equally weighted",
+  "confidence_intervals": "not recomputed; tables report descriptive statistics of the saved cohort",
+  "audit_script_sha256": "b351966cc1d2fb2a180f1417161545521371c9bd836942ec5b3337750c8ac422"
+}

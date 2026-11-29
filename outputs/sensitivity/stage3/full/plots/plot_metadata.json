@@ -1,0 +1,42 @@
+{
+  "n_users": 20,
+  "selected_user_indices": [
+    12,
+    15,
+    16,
+    44,
+    47,
+    52,
+    57,
+    71,
+    111,
+    114,
+    125,
+    140,
+    216,
+    279,
+    302,
+    327,
+    346,
+    377,
+    379,
+    456
+  ],
+  "input_sha256": {
+    "manifest.json": "2a28c1230a206df6ffc450fa155bdc3a19e46e47ed239ea8de7b247c8a86cfe2",
+    "singular_values.csv": "2bd925e848e4d09b8436f0edbf70e46197a0d0305eb7d8c4c26b434b420ad18c",
+    "finite_differences.csv": "a91e99d9b44c22f580dc775154a437289bfe204d05c495d461f8a81cd85de789",
+    "finite_differences_float32.csv": "980a57cbfb34b3fa8f56c9a1e9e3cec51ca08b8bddac9ae72aa0ddf658de79e1",
+    "stage2_controlled_results.csv": "0e33fa464ab08dd050c169f9148ac368103857d0d03d3fb659da2b810db59f1f"
+  },
+  "script_sha256": "c98b7c4b4c5165680e6f496e41eb45750fc879487d205c72d69a41c8e1ae330b",
+  "bootstrap_seed": 42,
+  "bootstrap_repeats": 5000,
+  "bootstrap": "pointwise percentile intervals over users after within-user repeat averaging",
+  "mask_mode_stage2": "fixed_original",
+  "stage3_outputs": "all unmasked catalogue logits, then centered over catalogue",
+  "profile_normalization": "ratio of user means to last-position user mean, separately for each metric",
+  "png_rendered": true,
+  "finite_difference_zero_display_floor": 1e-18,
+  "limitations": "20-user exploratory cohort; local derivatives and finite discrete perturbations differ; intervals conditional on fixed checkpoint"
+}
