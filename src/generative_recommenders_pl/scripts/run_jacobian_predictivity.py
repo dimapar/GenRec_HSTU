@@ -2,8 +2,11 @@
 
 import argparse
 import csv
+import hashlib
 import json
+import platform
 import random
+from importlib.metadata import version
 from pathlib import Path
 
 import hydra
@@ -14,6 +17,9 @@ from generative_recommenders_pl.models.utils.inference import logits_from_embedd
 from generative_recommenders_pl.scripts.audit_robustness import features_for
 from generative_recommenders_pl.scripts.embedding_sensitivity import center_outputs, hidden_input_jacobian
 from generative_recommenders_pl.scripts.jacobian_predictivity import change_metrics
+from generative_recommenders_pl.scripts.run_embedding_sensitivity import (
+    sha256, verify_stage2_dataset, verify_stage2_files,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 SEED = 42
@@ -146,16 +152,19 @@ def main():
     if args.output_dir.exists():
         raise FileExistsError(f"Use a new output directory: {args.output_dir}")
 
-    stage2 = json.loads((ROOT/"outputs/robustness/stage2/manifest.json").read_text(encoding="utf-8"))
+    stage2_path = ROOT / "outputs/robustness/stage2/manifest.json"
+    stage2_bytes = stage2_path.read_bytes()
+    stage2 = json.loads(stage2_bytes)
+    checkpoint, checkpoint_hash, input_hashes = verify_stage2_files(ROOT, stage2)
     eligible = [r for r in stage2["cohort"] if r["history_length"] >= 10]
     if not 1 <= args.num_users <= len(eligible):
         parser.error(f"num-users must be between 1 and {len(eligible)}")
     cohort = sorted(random.Random(SEED).sample(eligible, args.num_users), key=lambda r: r["user_index"])
-    checkpoint = ROOT/stage2["checkpoint"].replace("\\", "/")
     with initialize_config_dir(version_base="1.3", config_dir=str(ROOT/"configs")):
         cfg = compose(config_name="eval")
     datamodule = hydra.utils.instantiate(cfg.data, _recursive_=False)
     datamodule.setup("predict")
+    catalogue_hash = verify_stage2_dataset(datamodule, cohort, stage2)
     model = hydra.utils.instantiate(cfg.model, datamodule=datamodule, _recursive_=False)
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)["state_dict"]
     missing = set(model.state_dict()) - set(state)
@@ -163,19 +172,47 @@ def main():
         raise ValueError(f"Missing checkpoint weights: {sorted(missing)}")
     # The project loader keeps catalogue ID buffers initialized from the data.
     model.load_state_dict(state)
-    model.to(args.device).double().eval().requires_grad_(False)
-    ids = torch.tensor(datamodule.all_item_ids, dtype=torch.long, device=args.device)
+    device = torch.device(args.device)
+    model.to(device).double().eval().requires_grad_(False)
+    ids = torch.tensor(datamodule.all_item_ids, dtype=torch.long, device=device)
     with torch.no_grad():
         candidate_t = model.negatives_sampler.normalize_embeddings(model.embeddings.get_item_embeddings(ids)).t()
 
-    args.output_dir.mkdir(parents=True)
-    info = dict(status="running", checkpoint=checkpoint.relative_to(ROOT).as_posix(), num_users=args.num_users,
+    source_dir = ROOT / "src/generative_recommenders_pl"
+    sources = (
+        Path(__file__).resolve(),
+        source_dir / "scripts/jacobian_predictivity.py",
+        source_dir / "scripts/embedding_sensitivity.py",
+        source_dir / "scripts/run_embedding_sensitivity.py",
+        source_dir / "scripts/audit_robustness.py",
+        source_dir / "data/reco_dataset.py",
+        source_dir / "models/generative_recommenders.py",
+        source_dir / "models/negatives_samples/negative_sampler.py",
+        source_dir / "models/postprocessors/postprocessors.py",
+        source_dir / "models/preprocessors/learnable_positional_embedding.py",
+        source_dir / "models/utils/inference.py",
+        source_dir / "models/utils/features.py",
+        source_dir / "models/utils/ops.py",
+        source_dir / "models/sequential_encoders/hstu.py",
+        ROOT / "configs/eval.yaml",
+        ROOT / "configs/data/ml-1m.yaml",
+        ROOT / "configs/model/hstu.yaml",
+    )
+    info = dict(status="running", checkpoint=stage2["checkpoint"].replace("\\", "/"), num_users=args.num_users,
         cohort_seed=SEED, replacement_repeats=REPLACEMENT_REPEATS,
         replacement_seed="42 + 1009*user_index + 31*position_index + repetition",
         random_directions=RANDOM_DIRECTIONS, direction_seed="42004 + 1009*user_index + 31*distance_from_end",
-        perturbation_norm=1.0, top_k=TOP_K, dtype="float64", device=args.device,
+        perturbation_norm=1.0, top_k=TOP_K, dtype="float64", device=str(device),
         output="catalogue-centered logits", svd="direct torch.linalg.svd of centered J",
-        cohort=[dict(user_index=r["user_index"], user_id=r["user_id"], history_length=r["history_length"]) for r in cohort])
+        checkpoint_sha256=checkpoint_hash, input_files_sha256=input_hashes,
+        stage2_manifest_sha256=hashlib.sha256(stage2_bytes).hexdigest(),
+        candidate_ids_sha256=catalogue_hash,
+        source_files_sha256={path.relative_to(ROOT).as_posix(): sha256(path) for path in sources},
+        environment=dict(python=platform.python_version(), torch=str(torch.__version__),
+            numpy=version("numpy"), pandas=version("pandas"), cuda=torch.version.cuda,
+            gpu=torch.cuda.get_device_name(device) if device.type == "cuda" else None),
+        cohort=cohort)
+    args.output_dir.mkdir(parents=True)
     info_path = args.output_dir/"run.json"
     info_path.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     results = {name: [] for name in ("replacements", "direction_responses", "spectra",

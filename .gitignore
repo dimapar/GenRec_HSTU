@@ -168,3 +168,7 @@ ckpts
 .idea
 tools
 output
+
+# Local research exports
+/outputs/sensitivity/**/jacobians/
+/outputs/robustness/stage4/Отчет.pdf

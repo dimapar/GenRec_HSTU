@@ -1,6 +1,7 @@
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any, Iterable
 
 import hydra
@@ -302,14 +303,28 @@ def _rank_delta(original_rank: int | None, perturbed_rank: int | None) -> int | 
     return perturbed_rank - original_rank
 
 
-def _write_results(rows: list[dict[str, Any]], output_file: str) -> None:
-    output_path = Path(to_absolute_path(output_file))
+def _write_results(
+    rows: list[dict[str, Any]], output_path: Path, *, overwrite: bool = False
+) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     frame = pd.DataFrame(rows)
-    if output_path.suffix.lower() == ".parquet":
-        frame.to_parquet(output_path, index=False)
-    else:
-        frame.to_csv(output_path, index=False)
+    with TemporaryDirectory(dir=output_path.parent) as staging_dir:
+        staged_path = Path(staging_dir) / output_path.name
+        if output_path.suffix.lower() == ".parquet":
+            frame.to_parquet(staged_path, index=False)
+        else:
+            frame.to_csv(staged_path, index=False)
+
+        if not overwrite:
+            # Reserve the destination exclusively in case another run just finished.
+            with output_path.open("xb"):
+                pass
+        try:
+            staged_path.replace(output_path)
+        except OSError:
+            if not overwrite:
+                output_path.unlink(missing_ok=True)
+            raise
     log.info(f"Saved {len(frame)} robustness rows to {output_path}")
 
 
@@ -318,9 +333,15 @@ def main(cfg: DictConfig) -> None:
     if cfg.ckpt_path is None or cfg.ckpt_path == "":
         raise ValueError("Please provide ckpt_path=... for robustness evaluation")
 
-    output_file = str(
-        _cfg_get(cfg, "output_file", "outputs/robustness/stage1/ml1m_hstu_robustness.csv")
+    output_file = _cfg_get(
+        cfg, "output_file", "outputs/robustness/stage1/ml1m_hstu_robustness.csv"
     )
+    output_path = Path(to_absolute_path(str(output_file)))
+    overwrite = bool(_cfg_get(cfg, "overwrite", False))
+    if output_path.exists() and not overwrite:
+        raise FileExistsError(
+            f"{output_path} exists; use another output_file or +overwrite=true"
+        )
     num_users = int(_cfg_get(cfg, "num_users", 500))
     user_offset = int(_cfg_get(cfg, "user_offset", 0))
     replacement_repeats = int(_cfg_get(cfg, "replacement_repeats", 5))
@@ -452,7 +473,7 @@ def main(cfg: DictConfig) -> None:
                     f"rows={len(rows)}"
                 )
 
-    _write_results(rows, output_file)
+    _write_results(rows, output_path, overwrite=overwrite)
 
 
 if __name__ == "__main__":

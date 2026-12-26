@@ -59,6 +59,54 @@ def input_digest(sample):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
+def csv_line_endings_match(path, expected):
+    """Compare the same single-line CSV records with the other platform's EOL."""
+    contents = path.read_bytes()
+    lf = contents.replace(b"\r\n", b"\n")
+    if b"\r" in lf or (lf != contents and lf.count(b"\n") != contents.count(b"\r\n")):
+        return False
+    alternate = lf if lf != contents else lf.replace(b"\n", b"\r\n")
+    if hashlib.sha256(alternate).hexdigest() != expected:
+        return False
+    with path.open(encoding="utf-8", newline="") as stream:
+        reader = csv.reader(stream)
+        return all(reader.line_num == number for number, _ in enumerate(reader, 1))
+
+
+def verify_stage2_files(root, stage2):
+    if stage2["status"] != "complete":
+        raise ValueError("The Stage 2 manifest must describe a complete run")
+    checkpoint = root / stage2["checkpoint"].replace("\\", "/")
+    checkpoint_hash = sha256(checkpoint)
+    if checkpoint_hash != stage2["checkpoint_sha256"]:
+        raise ValueError("Checkpoint changed since Stage 2")
+    input_hashes = {}
+    for relative, expected in stage2["input_files_sha256"].items():
+        path = root / relative
+        actual = sha256(path)
+        if actual != expected and (path.suffix != ".csv" or not csv_line_endings_match(path, expected)):
+            raise ValueError(f"Stage 2 data changed: {relative}")
+        input_hashes[relative] = actual
+    return checkpoint, checkpoint_hash, input_hashes
+
+
+def verify_stage2_dataset(datamodule, cohort, stage2):
+    catalogue_hash = hashlib.sha256(json.dumps(datamodule.all_item_ids).encode()).hexdigest()
+    if catalogue_hash != stage2["candidate_ids_sha256"]:
+        raise ValueError("Candidate catalogue changed since Stage 2")
+    dataset = datamodule.test_dataset
+    for record in cohort:
+        index = record["user_index"]
+        if not 0 <= index < len(dataset):
+            raise ValueError(f"Stage 2 user index {index} is absent from the dataset")
+        sample = dataset[index]
+        if (int(sample["user_id"]) != record["user_id"]
+                or int(sample["history_lengths"]) != record["history_length"]
+                or input_digest(sample) != record["input_sha256"]):
+            raise ValueError(f"History at user index {index} differs from Stage 2")
+    return catalogue_hash
+
+
 def method_text():
     return r"""# Протокол третьего этапа: фиксируется до расчёта
 
@@ -212,12 +260,7 @@ def main():
     if Path.cwd().resolve()!=ROOT:
         raise ValueError("Run from the repository root")
     stage2 = json.loads((ROOT/"outputs/robustness/stage2/manifest.json").read_text(encoding="utf-8"))
-    checkpoint = ROOT/stage2["checkpoint"].replace("\\", "/")
-    if sha256(checkpoint)!=stage2["checkpoint_sha256"]:
-        raise AssertionError("Checkpoint changed")
-    for path, expected in stage2["input_files_sha256"].items():
-        if sha256(ROOT/path)!=expected:
-            raise AssertionError(f"Stage 2 data changed: {path}")
+    checkpoint, checkpoint_hash, input_hashes = verify_stage2_files(ROOT, stage2)
     torch.manual_seed(args.cohort_seed)
     np.random.seed(args.cohort_seed)
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -231,10 +274,7 @@ def main():
     dataset = datamodule.test_dataset
     eligible = [r for r in stage2["cohort"] if r["history_length"]>=10]
     cohort = sorted(random.Random(args.cohort_seed).sample(eligible,args.num_users),key=lambda r:r["user_index"])
-    for record in cohort:
-        sample = dataset[record["user_index"]]
-        if int(sample["user_id"])!=record["user_id"] or input_digest(sample)!=record["input_sha256"]:
-            raise AssertionError("Selected history differs from Stage 2")
+    catalogue_hash = verify_stage2_dataset(datamodule, cohort, stage2)
     model = hydra.utils.instantiate(cfg.model, datamodule=datamodule, _recursive_=False)
     state = torch.load(checkpoint,map_location="cpu",weights_only=True)["state_dict"]
     if set(model.state_dict())-set(state):
@@ -246,11 +286,8 @@ def main():
             raise AssertionError(f"Loaded weight differs from checkpoint: {key}")
     model.to(device).eval().requires_grad_(False)
     ids = torch.tensor(datamodule.all_item_ids,dtype=torch.long,device=device)
-    catalogue_hash = hashlib.sha256(json.dumps(datamodule.all_item_ids).encode()).hexdigest()
-    if catalogue_hash!=stage2["candidate_ids_sha256"]:
-        raise AssertionError("Candidate catalogue changed")
     protected = protected_hashes(checkpoint)
-    fingerprint = dict(checkpoint_sha256=sha256(checkpoint),candidate_ids_sha256=catalogue_hash,
+    fingerprint = dict(checkpoint_sha256=checkpoint_hash,candidate_ids_sha256=catalogue_hash,
                        cohort=cohort,cohort_seed=args.cohort_seed,direction_seed=DIRECTION_SEED,
                        relative_steps=STEPS,eligible_users=len(eligible))
     source_paths = [Path(__file__),ROOT/"src/generative_recommenders_pl/scripts/embedding_sensitivity.py",
@@ -279,7 +316,7 @@ def main():
         environment=dict(python=platform.python_version(),torch=str(torch.__version__),numpy=np.__version__,
                          cuda=torch.version.cuda,device=str(device),
                          gpu=torch.cuda.get_device_name(device) if device.type=="cuda" else None),
-        input_files_sha256=stage2["input_files_sha256"],derivative_dtype="float64",inference_dtype="float32",
+        input_files_sha256=input_hashes,derivative_dtype="float64",inference_dtype="float32",
         tf32=False,deterministic_algorithms=True,relative_steps=STEPS,direction_seed_formula="42003 + user_index",
         normalization="raw input; built-in L2 hidden/candidates; no temperature; Euclidean J norms",
         centering="subtract mean over all 3883 movie outputs",protected_files_before=protected)

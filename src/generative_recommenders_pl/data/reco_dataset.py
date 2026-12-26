@@ -234,7 +234,7 @@ class RecoDataModule(L.LightningDataModule):
         chronological: bool,
         positional_sampling_ratio: float,
         batch_size: int = 32,
-        num_workers: int = os.cpu_count() // 4,
+        num_workers: int = (os.cpu_count() or 1) // 4,
         prefetch_factor: int = 4,
     ):
         super().__init__()
@@ -253,7 +253,7 @@ class RecoDataModule(L.LightningDataModule):
         self.positional_sampling_ratio = positional_sampling_ratio
         self.batch_size = batch_size
         self.num_workers = num_workers
-        self.prefetch = prefetch_factor
+        self.prefetch = prefetch_factor if num_workers else None
         self.__init_item_ids()
 
     def __init_item_ids(self):

@@ -25,25 +25,39 @@
 Требуется Python 3.10.
 
 Эксперимент проверен в Windows с Python 3.10.3, PyTorch 2.14.0+cu132, CUDA 13.2 и NVIDIA GeForce RTX 5060. На обучение до уровня baseline ушло около 1 часа 20 минут.
+
 ### Windows PowerShell
+
+Создайте и активируйте новое окружение.
 
 ```powershell
 py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+```
+
+Для воспроизведения на GPU установите ту же CUDA-сборку PyTorch. Она требует совместимого драйвера NVIDIA. [Каталог сборок CUDA 13.2](https://download.pytorch.org/whl/cu132/torch/)
+
+```powershell
+python -m pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu132
+```
+
+Для запуска на CPU установите сборку с индексом `https://download.pytorch.org/whl/cpu`. После выбора PyTorch установите проект.
+
+```powershell
 python -m pip install -e .
 ```
 
-
-Для работы на GPU должна быть установлена CUDA-версия PyTorch, совместимая с драйвером видеокарты.
-
-Для запуска тестов установите дополнительные зависимости:
+Для окружения, созданного через `uv venv` без встроенного `pip`, команды установки выполняются через `uv pip install` в активированном окружении. Для тестов и экспорта в Parquet предусмотрены дополнительные группы.
 
 ```powershell
 python -m pip install -e ".[test]"
+python -m pip install -e ".[parquet]"
 ```
 
-Для подготовки PNG-графиков второго этапа нужен Poppler: команда `pdftoppm` должна быть доступна через `PATH`. Скриптам графиков также можно передать `--pdftoppm PATH` с полным путём к исполняемому файлу. Пакеты `reportlab` и `markdown-it-py` для сборки PDF входят в зависимости проекта.
+CSV доступен в базовой установке. Конфигурация обучения по умолчанию сохраняет метрики в CSV и TensorBoard.
+
+Для подготовки PNG-графиков второго этапа установите Poppler. Добавьте `pdftoppm` в `PATH` или передайте скрипту графиков полный путь через `--pdftoppm PATH`. Для PDF и графиков с кириллицей используется Arial или DejaVu Sans. Один из вариантов DejaVu Sans поставляется с Matplotlib.
 
 ### Особенность Windows
 
@@ -51,7 +65,7 @@ python -m pip install -e ".[test]"
 
 ## Запуск первого этапа
 
-Все команды выполняются из корня репозитория. Подготовка данных и обучение нужны перед первым запуском. Для следующих этапов используется уже обученный checkpoint `epoch_097.ckpt`; повторно обучать модель не требуется.
+Все команды выполняются из корня репозитория. Для расчётов с опубликованной моделью подготовьте данные и используйте checkpoint `logs/train/runs/baseline/checkpoints/epoch_097.ckpt`. Подраздел об обучении нужен для запуска нового обучения.
 
 ### 1. Подготовить MovieLens 1M
 
@@ -87,7 +101,7 @@ logs/train/runs/RUN_ID/
 $CKPT = "logs\train\runs\RUN_ID\checkpoints\CHECKPOINT.ckpt"
 ```
 
-`RUN_ID` и `CHECKPOINT.ckpt` следует заменить значениями из конкретного запуска.
+В `RUN_ID` и `CHECKPOINT.ckpt` подставьте значения своего запуска.
 
 ### 3. Посмотреть предсказание для одного пользователя
 
@@ -114,7 +128,8 @@ python src\generative_recommenders_pl\scripts\inspect_user.py "ckpt_path=$CKPT" 
 ### 4. Запустить robustness-эксперимент
 
 ```powershell
-python src\generative_recommenders_pl\scripts\run_robustness.py "ckpt_path=$CKPT"
+$STAGE1_OUT = "tmp/stage1_repeat"
+python src\generative_recommenders_pl\scripts\run_robustness.py "ckpt_path=$CKPT" "output_file=$STAGE1_OUT/results.csv" "hydra.run.dir=$STAGE1_OUT/hydra"
 ```
 
 Большая команда с параметрами не нужна: основной протокол уже задан значениями по умолчанию.
@@ -130,17 +145,18 @@ python src\generative_recommenders_pl\scripts\run_robustness.py "ckpt_path=$CKPT
 | `+device=DEVICE` | `cuda`, если доступна, иначе `cpu` | Устройство вычислений: `cuda` или `cpu` |
 | `+progress_every=N` | `25` | Выводить прогресс после каждых `N` пользователей; `0` отключает промежуточный вывод |
 | `output_file=PATH` | `outputs/robustness/stage1/ml1m_hstu_robustness.csv` | Путь к итоговому CSV или Parquet-файлу |
+| `+overwrite=true` | `false` | Разрешить явную замену существующего файла |
 
 При необходимости отдельные параметры можно переопределить через Hydra. Например, быстрый пробный запуск на 50 пользователях:
 
 ```powershell
-python src\generative_recommenders_pl\scripts\run_robustness.py "ckpt_path=$CKPT" +num_users=50
+python src\generative_recommenders_pl\scripts\run_robustness.py "ckpt_path=$CKPT" +num_users=50 output_file=tmp/stage1_smoke50/results.csv hydra.run.dir=tmp/stage1_smoke50/hydra
 ```
 
 Параметры можно комбинировать. Например, запуск на 100 пользователях с двумя случайными заменами, `Top-20` и другим seed:
 
 ```powershell
-python src\generative_recommenders_pl\scripts\run_robustness.py "ckpt_path=$CKPT" +num_users=100 +replacement_repeats=2 +top_k=20 +base_seed=123
+python src\generative_recommenders_pl\scripts\run_robustness.py "ckpt_path=$CKPT" +num_users=100 +replacement_repeats=2 +top_k=20 +base_seed=123 output_file=tmp/stage1_smoke100/results.csv hydra.run.dir=tmp/stage1_smoke100/hydra
 ```
 
 Префикс `+` требуется для параметров, которых нет в исходной конфигурации Hydra. У `ckpt_path` и `output_file` этот префикс не используется.
@@ -148,10 +164,10 @@ python src\generative_recommenders_pl\scripts\run_robustness.py "ckpt_path=$CKPT
 ### 5. Построить графики
 
 ```powershell
-python src\generative_recommenders_pl\scripts\plot_robustness.py
+python src\generative_recommenders_pl\scripts\plot_robustness.py --input "$STAGE1_OUT/results.csv" --output-dir "$STAGE1_OUT/plots"
 ```
 
-Скрипт автоматически читает стандартный CSV и сохраняет графики, сводные таблицы и HTML-отчет в `outputs/robustness/stage1/plots/`.
+Скрипт сохраняет графики, сводные таблицы и HTML-отчёт. Опубликованная подборка находится в `outputs/robustness/stage1/plots/`.
 
 ## Результаты первого этапа
 
@@ -164,6 +180,8 @@ $$
 $$
 \mathrm{NDCG@10}=0.1692
 $$
+
+В этой конфигурации валидационная и тестовая выборки содержат одни и те же целевые взаимодействия. Checkpoint выбран по валидационной NDCG@100. Приведённые HR@10 и NDCG@10 описывают оценку на той же выборке, которую использовали при выборе checkpoint.
 
 Возмущения ранних и средних позиций слабо меняют Top-10, тогда как изменение последнего элемента истории оказывает сильное влияние. При случайной замене последнего элемента средний Top-10 overlap снижается до `0.249`, а первая рекомендация меняется в `89.2%` случаев.
 
@@ -246,7 +264,7 @@ src/generative_recommenders_pl/scripts/
 ├── plot_masking_robustness.py
 ├── plot_timestamp_robustness.py
 ├── plot_tail_sensitivity.py
-├── refresh_stage2_plots.py
+├── refresh_stage2_gallery.py
 ├── write_controlled_note.py
 ├── embedding_sensitivity.py
 ├── run_embedding_sensitivity.py
@@ -325,12 +343,13 @@ outputs/sensitivity/stage3/       # Якобианы и проверка про�
 ```powershell
 $CKPT = "logs/train/runs/baseline/checkpoints/epoch_097.ckpt"
 $env:PYTHONPATH = "$PWD/src"
+$STAGE2_OUT = "tmp/stage2_repeat"
 
 # Независимо воспроизвести старые 15 000 сравнений.
-python src/generative_recommenders_pl/scripts/run_robustness.py "ckpt_path=$CKPT" output_file=outputs/robustness/stage2/reference_reproduction.csv hydra.run.dir=outputs/robustness/stage2/reproduction_hydra
+python src/generative_recommenders_pl/scripts/run_robustness.py "ckpt_path=$CKPT" "output_file=$STAGE2_OUT/reference_reproduction.csv" "hydra.run.dir=$STAGE2_OUT/reproduction_hydra"
 
-# Контролируемый эксперимент; перед расчётом выполняется аудит inference.
-python src/generative_recommenders_pl/scripts/run_controlled_robustness.py "ckpt_path=$CKPT" hydra.run.dir=outputs/robustness/stage2/controlled_hydra
+# Контролируемый эксперимент с предварительным аудитом inference.
+python src/generative_recommenders_pl/scripts/run_controlled_robustness.py "ckpt_path=$CKPT" "+stage2_output_dir=$STAGE2_OUT" "hydra.run.dir=$STAGE2_OUT/controlled_hydra"
 ```
 
 Основной запуск занимает около 11 минут на указанном выше GPU. Скрипт не перезаписывает существующий `controlled_results.csv`: для нового запуска задайте другой каталог через `+stage2_output_dir=PATH`; явная перезапись включается через `+overwrite=true`. Для пробного расчёта можно использовать `+num_users=3 +stage2_output_dir=tmp/controlled_smoke`. Основная записка описывает полный зафиксированный протокол.
@@ -361,15 +380,15 @@ python src/generative_recommenders_pl/scripts/plot_tail_sensitivity.py
 python src/generative_recommenders_pl/scripts/write_controlled_note.py --output outputs/robustness/stage2/controlled_note.pdf
 ```
 
-Для результатов в другом каталоге передайте `--input-dir PATH` анализатору и скриптам графиков. Основной Markdown создаётся и редактируется вручную: сборщик PDF ожидает его в выбранном каталоге либо принимает явный путь через `--input`.
+Для результатов повторного расчёта передайте `--input-dir "$STAGE2_OUT"` анализатору и скриптам графиков. Основной Markdown создаётся и редактируется вручную. Сборщик PDF ищет его в выбранном каталоге или принимает явный путь через `--input`.
 
 Для обновления оформления уже сохранённого полного набора из 38 графиков используйте:
 
 ```powershell
-python src/generative_recommenders_pl/scripts/refresh_stage2_plots.py
+python -m generative_recommenders_pl.scripts.refresh_stage2_gallery
 ```
 
-Скрипт читает готовые сводки, обновляет SVG/PDF/PNG и HTML-подборки, сохраняя имена файлов. Markdown, CSV, JSON и PDF самих записок не изменяются. После обновления изображений PDF основной записки нужно пересобрать отдельно командой `write_controlled_note.py --output outputs/robustness/stage2/controlled_note.pdf`. Без явного `--output` сборщик использует имя с суффиксом `_draft`.
+Скрипт читает готовые сводки и обновляет SVG, PDF и PNG графиков вместе с HTML-подборкой. После обновления изображений PDF основной записки пересобирается командой `write_controlled_note.py --output outputs/robustness/stage2/controlled_note.pdf`. Без явного `--output` сборщик использует имя с суффиксом `_draft`.
 
 Если нужны только отдельные обновления по готовым сводкам, доступны `plot_timestamp_robustness.py --plots-only`, `plot_tail_sensitivity.py --render-only` и `plot_tail_sensitivity.py --tables-only`. Последний вариант обновляет только HTML-таблицы, сохраняя графики и статистику.
 
@@ -490,12 +509,12 @@ $$
 
 ```powershell
 $env:PYTHONPATH = "$PWD/src"
-$OUT = "outputs/robustness/stage4_repeat"
+$OUT = "tmp/stage4_repeat"
 python -m generative_recommenders_pl.scripts.run_jacobian_predictivity --num-users 100 --output-dir "$OUT"
 python -m generative_recommenders_pl.scripts.plot_jacobian_predictivity --input-dir "$OUT"
 ```
 
-Скрипты не перезаписывают существующие каталоги результатов и графиков. Сохранённый расчёт находится в `outputs/robustness/stage4/`; для чтения таблиц, правки заметки и сборки её PDF повторный запуск модели не нужен.
+Перед расчётом скрипт сверяет checkpoint, подготовленные данные, каталог и входы выбранных пользователей с манифестом этапа 2. В новый `run.json` записываются хеши входов и исходников, а также версии окружения. Сохранённый расчёт находится в `outputs/robustness/stage4/`. Таблицы, Markdown и PDF доступны для просмотра сразу после клонирования.
 
 | Файл в `outputs/robustness/stage4/` | Содержание |
 | --- | --- |

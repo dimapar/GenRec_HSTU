@@ -3,10 +3,12 @@
 import argparse
 import html
 import math
+import shutil
 import subprocess
 from pathlib import Path
 
 import pandas as pd
+from matplotlib import get_data_path
 from reportlab.graphics import renderPDF, renderSVG
 from reportlab.graphics.shapes import Drawing, Line, String, Circle, Rect
 from reportlab.lib.colors import HexColor, white
@@ -22,9 +24,11 @@ SHIFT_LABELS = {-604800: "-7 дней", -86400: "-1 день", -3600: "-1 час
 def register_fonts():
     if "StudyRegular" in pdfmetrics.getRegisteredFontNames():
         return
+    bundled_fonts = Path(get_data_path()) / "fonts" / "ttf"
     candidates = [
         (Path("C:/Windows/Fonts/arial.ttf"), Path("C:/Windows/Fonts/arialbd.ttf")),
         (Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")),
+        (bundled_fonts / "DejaVuSans.ttf", bundled_fonts / "DejaVuSans-Bold.ttf"),
     ]
     for regular, bold in candidates:
         if regular.exists() and bold.exists():
@@ -268,7 +272,11 @@ def formatted_value(row, metric, decimals=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, default=Path("outputs/robustness/stage2"))
+    parser.add_argument("--pdftoppm", default="pdftoppm", help="Path to the Poppler pdftoppm executable")
     args = parser.parse_args()
+    executable = shutil.which(args.pdftoppm)
+    if not executable:
+        parser.error("pdftoppm not found. Install Poppler or pass --pdftoppm PATH.")
     directory = args.input_dir
     output = directory / "plots"
     output.mkdir(parents=True, exist_ok=True)
@@ -280,7 +288,7 @@ def main():
         svg_text = svg_path.read_text(encoding="utf-8").replace("font-family: StudyRegular", "font-family: Arial").replace("font-family: StudyBold", "font-family: Arial")
         svg_path.write_text(svg_text, encoding="utf-8")
         renderPDF.drawToFile(drawing, str(output / f"{name}.pdf"))
-        subprocess.run(["pdftoppm", "-r", "180", "-singlefile", "-png", str(output / f"{name}.pdf"), str(output / name)], check=True, capture_output=True)
+        subprocess.run([executable, "-r", "180", "-singlefile", "-png", str(output / f"{name}.pdf"), str(output / name)], check=True, capture_output=True)
         cards.append(f'<section><h2>{html.escape(name)}</h2><img src="{name}.svg" alt="{html.escape(name)}"></section>')
     text = '<!doctype html><html lang="ru"><meta charset="utf-8"><title>GenRec_HSTU: контролируемая чувствительность</title><style>body{font-family:Arial,sans-serif;margin:32px;background:#f8fafc;color:#0f172a}main{max-width:1000px;margin:auto}section{background:white;padding:20px;margin:20px 0;border:1px solid #e2e8f0}img{width:100%;height:auto}h2{font-size:16px}</style><main><h1>Контролируемая чувствительность HSTU</h1><p>Числа у точек показывают средние значения метрик. Повторы замен сначала усреднены внутри пользователя. На графиках времени сохранены случаи ограниченного и нулевого фактического сдвига.</p>' + "".join(cards) + '</main></html>'
     (output / "controlled_plots.html").write_text(text, encoding="utf-8")
