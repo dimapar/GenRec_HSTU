@@ -9,6 +9,7 @@ dependencies = [
     "numpy>=1.26.4,<2.0.0",
     "hypothesis==6.108.4",
     "pandas>=2.2.2,<2.3.0",
+    "matplotlib>=3.7.0,<4.0.0",
     "pyarrow>=15.0.0",
     "reportlab>=4.0.0,<5.0.0",
     "markdown-it-py>=3.0.0,<5.0.0",

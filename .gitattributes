@@ -3,3 +3,8 @@ outputs/sensitivity/stage3/** -text -whitespace
 outputs/sensitivity/stage3/**/*.pdf binary
 outputs/sensitivity/stage3/**/*.png binary
 outputs/sensitivity/stage3/**/*.npy binary
+
+# Preserve exported Stage 4 tables and figures.
+outputs/robustness/stage4/**/*.csv -text whitespace=cr-at-eol
+outputs/robustness/stage4/**/*.pdf binary
+outputs/robustness/stage4/**/*.png binary

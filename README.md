@@ -1,8 +1,8 @@
 # HSTU Robustness on MovieLens 1M
 
-Репозиторий содержит два этапа исследования устойчивости последовательной рекомендательной модели HSTU на MovieLens 1M. На первом этапе изучается влияние удаления и замены одного фильма в истории. На втором проверяется влияние маскирования просмотренных фильмов и временных меток, корректность удаления и чувствительность последних десяти позиций истории.
+Репозиторий содержит материалы четырёх этапов исследования устойчивости последовательной рекомендательной модели HSTU на MovieLens 1M. На первом этапе изучается влияние удаления и замены одного фильма в истории. На втором проверяется влияние маскирования просмотренных фильмов и временных меток, корректность удаления и чувствительность последних десяти позиций истории. На третьем вычисляются и проверяются Якобианы по входным embeddings. На четвёртом исследуются точность их линейного прогноза, сингулярные направления, внутренняя и выходная чувствительность.
 
-Работа основана на репозитории [GenRec_HSTU](https://github.com/tribz334/GenRec_HSTU), который воспроизводит модель из статьи [Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations](https://arxiv.org/abs/2402.17152). В этой версии добавлены совместимые с Windows резервные операции PyTorch, просмотр предсказаний для одного пользователя, два этапа robustness-эксперимента, статистический анализ, графики и интерфейс вызова модели через готовые embeddings.
+Работа основана на репозитории [GenRec_HSTU](https://github.com/tribz334/GenRec_HSTU), который воспроизводит модель из статьи [Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations](https://arxiv.org/abs/2402.17152). В этой версии добавлены совместимые с Windows резервные операции PyTorch, просмотр предсказаний для одного пользователя, robustness-эксперименты, статистический анализ, графики, интерфейс вызова модели через готовые embeddings и расчёт Якобианов.
 
 ## Что реализовано
 
@@ -10,13 +10,15 @@
 - просмотр истории, target и Top-10 рекомендаций для одного test-пользователя;
 - первый этап: удаление или случайная замена фильма в позициях `first`, `25%`, `50%`, `75%`, `last`;
 - второй этап: сравнение динамической и фиксированной масок кандидатов, отдельное изменение ID фильма и времени, исследование последних десяти позиций;
+- третий этап: расчёт Якобианов последних десяти позиций для 20 пользователей, проверка конечными разностями и анализ максимальных сингулярных чисел;
+- четвёртый этап: линейный прогноз изменений logits, первые десять сингулярных направлений для последних двух позиций и нормы внутренней и выходной чувствительности для 100 пользователей;
 - проверка удаления: согласованность длины, padding, временных меток, маски внимания и выбора последнего реального состояния;
 - расчёт Top-10 overlap, Jaccard index, Jensen-Shannon divergence, изменения Top-1 и ранга target;
 - усреднение повторов внутри пользователя, 95%-е доверительные интервалы по пользователям и парные сравнения;
 - сохранение отдельных сравнений и сводных таблиц в CSV;
 - графики SVG/PDF/PNG с числовыми подписями и HTML-подборки; для второго этапа сохранены 38 графиков;
 - редактируемые записки в Markdown и их PDF-версии;
-- вызов модели через готовые embeddings с сохранением графа дифференцирования; Якобиан пока не вычисляется.
+- вызов модели через готовые embeddings с сохранением графа дифференцирования и вычислением производных.
 
 ## Установка
 
@@ -49,7 +51,7 @@ python -m pip install -e ".[test]"
 
 ## Запуск первого этапа
 
-Все команды выполняются из корня репозитория. Подготовка данных и обучение нужны перед первым запуском. Для второго этапа используется уже обученный checkpoint `epoch_097.ckpt`; повторно обучать модель не требуется.
+Все команды выполняются из корня репозитория. Подготовка данных и обучение нужны перед первым запуском. Для следующих этапов используется уже обученный checkpoint `epoch_097.ckpt`; повторно обучать модель не требуется.
 
 ### 1. Подготовить MovieLens 1M
 
@@ -245,7 +247,14 @@ src/generative_recommenders_pl/scripts/
 ├── plot_timestamp_robustness.py
 ├── plot_tail_sensitivity.py
 ├── refresh_stage2_plots.py
-└── write_controlled_note.py
+├── write_controlled_note.py
+├── embedding_sensitivity.py
+├── run_embedding_sensitivity.py
+├── plot_embedding_sensitivity.py
+├── jacobian_predictivity.py
+├── run_jacobian_predictivity.py
+├── plot_jacobian_predictivity.py
+└── write_jacobian_note.py
 
 outputs/robustness/
 ├── stage1/                       # исходный эксперимент
@@ -253,25 +262,42 @@ outputs/robustness/
 │   ├── robustness_note.md
 │   ├── robustness_note.pdf
 │   └── plots/
-└── stage2/                       # контроль маски, времени и inference
-    ├── controlled_results.csv
-    ├── mask_only_results.csv
-    ├── reference_reproduction.csv
-    ├── manifest.json
-    ├── inference_audit.json
-    ├── analysis_validation.json
-    ├── summary_legacy_positions.csv
-    ├── summary_tail_positions.csv
-    ├── controlled_note.md        # источник основной записки
-    ├── controlled_note_draft.pdf # актуальная PDF-версия
-    ├── timestamps_section.md
-    ├── tail_sensitivity_section.md
-    └── plots/
-        ├── stage2_plots.html     # все 38 графиков
-        ├── controlled_plots.html
-        ├── masking/
-        ├── timestamps/
-        └── tail_sensitivity/
+├── stage2/                       # контроль маски, времени и inference
+│   ├── controlled_results.csv
+│   ├── mask_only_results.csv
+│   ├── reference_reproduction.csv
+│   ├── manifest.json
+│   ├── inference_audit.json
+│   ├── analysis_validation.json
+│   ├── summary_legacy_positions.csv
+│   ├── summary_tail_positions.csv
+│   ├── controlled_note.md        # источник основной записки
+│   ├── controlled_note.pdf       # основная PDF-версия
+│   └── plots/
+│       ├── stage2_plots.html     # все 38 графиков
+│       ├── controlled_plots.html
+│       ├── masking/
+│       ├── timestamps/
+│       └── tail_sensitivity/
+└── stage4/                       # линейный прогноз и чувствительные направления
+    ├── run.json
+    ├── replacements.csv
+    ├── direction_responses.csv
+    ├── spectra.csv
+    ├── right_singular_vectors.csv
+    ├── sensitivity_by_position.csv
+    ├── jacobian_predictivity_note.md
+    ├── jacobian_predictivity_note.pdf
+    └── plots/                    # четыре PNG и сводные CSV
+
+outputs/sensitivity/stage3/       # Якобианы и проверка производных
+├── RESULTS.md
+├── full/
+├── validation_v1/
+├── sensitivity_note_restructured.md
+├── sensitivity_note_restructured.pdf
+├── stage2_clarifications.md
+└── stage2_clarifications.pdf
 ```
 
 ## Второй этап: контролируемая чувствительность
@@ -332,7 +358,7 @@ python src/generative_recommenders_pl/scripts/plot_timestamp_robustness.py
 python src/generative_recommenders_pl/scripts/plot_tail_sensitivity.py
 
 # Собрать PDF из отредактированного Markdown.
-python src/generative_recommenders_pl/scripts/write_controlled_note.py
+python src/generative_recommenders_pl/scripts/write_controlled_note.py --output outputs/robustness/stage2/controlled_note.pdf
 ```
 
 Для результатов в другом каталоге передайте `--input-dir PATH` анализатору и скриптам графиков. Основной Markdown создаётся и редактируется вручную: сборщик PDF ожидает его в выбранном каталоге либо принимает явный путь через `--input`.
@@ -343,7 +369,7 @@ python src/generative_recommenders_pl/scripts/write_controlled_note.py
 python src/generative_recommenders_pl/scripts/refresh_stage2_plots.py
 ```
 
-Скрипт читает готовые сводки, обновляет SVG/PDF/PNG и HTML-подборки, сохраняя имена файлов. Markdown, CSV, JSON и PDF самих записок не изменяются. После обновления изображений PDF основной записки нужно пересобрать отдельно командой `write_controlled_note.py`.
+Скрипт читает готовые сводки, обновляет SVG/PDF/PNG и HTML-подборки, сохраняя имена файлов. Markdown, CSV, JSON и PDF самих записок не изменяются. После обновления изображений PDF основной записки нужно пересобрать отдельно командой `write_controlled_note.py --output outputs/robustness/stage2/controlled_note.pdf`. Без явного `--output` сборщик использует имя с суффиксом `_draft`.
 
 Если нужны только отдельные обновления по готовым сводкам, доступны `plot_timestamp_robustness.py --plots-only`, `plot_tail_sensitivity.py --render-only` и `plot_tail_sensitivity.py --tables-only`. Последний вариант обновляет только HTML-таблицы, сохраняя графики и статистику.
 
@@ -399,14 +425,14 @@ model.eval()
 # E: [B, 211, 50], lengths: [B], timestamps: [B, 211].
 # timestamps содержит время target в позиции lengths[b].
 # candidate_embeddings_t: [50, 3883], нормализация как в исходном скрипте.
-# Когда понадобятся производные, E должен требовать градиент, а вызов
+# Для вычисления производных E должен требовать градиент, а вызов
 # должен выполняться вне torch.no_grad() и torch.inference_mode().
 logits = logits_from_embeddings(
     model, E, lengths, timestamps, candidate_embeddings_t
 )
 ```
 
-В проверках оценки через embeddings совпали с обычным вызовом по ID точно. Якобиан и другие производные на этом этапе не вычислялись.
+В проверках оценки через embeddings совпали с обычным вызовом по ID точно. На втором этапе производные ещё не вычислялись; расчёт Якобианов реализован и выполнен на третьем и четвёртом этапах.
 
 ### Проверки
 
@@ -414,4 +440,88 @@ logits = logits_from_embeddings(
 python -m pytest -q
 ```
 
-В текущем окружении прошли все 34 теста. Проверяются независимая реконструкция после удаления, обновлённые длины и временная служебная позиция, padding, пустая история, прежние seeds и заменяющие фильмы, ограничение времени, временные интервалы, влияние одной маски, равенство двух интерфейсов и расчёт интервалов по пользователям вместо отдельных строк замен.
+Для второго этапа прошли 34 теста. Проверяются независимая реконструкция после удаления, обновлённые длины и временная служебная позиция, padding, пустая история, прежние seeds и заменяющие фильмы, ограничение времени, временные интервалы, влияние одной маски, равенство двух интерфейсов и расчёт интервалов по пользователям вместо отдельных строк замен.
+
+## Третий этап: Якобианы по входным embeddings
+
+Реализован и выполнен расчёт Якобианов последних десяти реальных позиций для 20 пользователей: сохранены 200 матриц и их максимальные сингулярные числа. Производные проверены центральными конечными разностями в float32 и float64; успешная проверка находится в `validation_v1/`. Среднее максимальное сингулярное число центрированного Якобиана равно `8.5814` на предпоследней позиции и `28.4652` на последней.
+
+Результаты находятся в `outputs/sensitivity/stage3/`. Итоговая записка доступна в Markdown и PDF. Пояснения ко второму этапу находятся в `stage2_clarifications.md` и `stage2_clarifications.pdf`.
+
+| Артефакт третьего этапа | Путь относительно `outputs/sensitivity/stage3/` |
+| --- | --- |
+| Результаты и команды повторного расчёта | [RESULTS.md](outputs/sensitivity/stage3/RESULTS.md) |
+| Итоговая записка | [sensitivity_note_restructured.md](outputs/sensitivity/stage3/sensitivity_note_restructured.md), [PDF](outputs/sensitivity/stage3/sensitivity_note_restructured.pdf) |
+| Индивидуальные сингулярные числа | `full/singular_values.csv` |
+| Успешная проверка производных | `validation_v1/validation_summary.json`, `validation_v1/finite_differences.csv` |
+| Графики и сводки | [full/plots/embedding_sensitivity_plots.html](outputs/sensitivity/stage3/full/plots/embedding_sensitivity_plots.html) |
+| Пояснения к замечаниям второго этапа | [stage2_clarifications.md](outputs/sensitivity/stage3/stage2_clarifications.md), [PDF](outputs/sensitivity/stage3/stage2_clarifications.pdf) |
+
+Код расчёта и графиков: `embedding_sensitivity.py`, `run_embedding_sensitivity.py`, `plot_embedding_sensitivity.py`. При повторном полном расчёте текущим кодом сначала требуется новая проверка производных в новом каталоге; старый `validation_v1` относится к сохранённой версии исходников. Полные NPZ-матрицы хранятся локально и не входят в набор файлов для публикации. Подробности и точный состав набора приведены в `RESULTS.md`.
+
+## Четвёртый этап: проверка гипотезы по Якобиану
+
+Четвёртый этап включает три эксперимента.
+
+1. Для случайных замен последних десяти фильмов сравниваются фактическое изменение центрированных logits и линейный прогноз Якобиана. Сохраняются относительная ошибка и косинус.
+2. Для последней и предпоследней позиций вычисляются первые десять сингулярных чисел и правых векторов центрированного Якобиана. Фактическая реакция вдоль первого вектора сравнивается с реакцией на случайные единичные возмущения той же нормы.
+3. Строятся нормы внутреннего и выходного Якобианов по всем реальным позициям истории для 100 пользователей.
+
+Используются прежний checkpoint `epoch_097.ckpt` и 100 пользователей, выбранных с seed 42 из группы второго этапа. Веса, каталог, timestamps, длины и позиции фиксированы. Расчёт выполняется в `eval()` и float64. Logits центрируются по всем 3883 фильмам; маска кандидатов и softmax не применяются.
+
+Обозначения: $A_j=\partial h/\partial e_j$, $J_j=C^\top A_j$, $\widetilde J_j=\partial\widetilde G/\partial e_j=J_j-\operatorname{mean}_{rows}(J_j)$. Здесь $e_j$ — исходный embedding до позиционного препроцессора; $h$ — последнее реальное состояние после штатной L2-нормировки. Центрированный выходной Якобиан обозначается тильдой, как в текущей заметке.
+
+SVD считается прямо для полного $\widetilde J_j$ размера 3883 × 50 средствами PyTorch. Каждый изменённый вход проходит через модель отдельно. Нормы $A_j$ и $\widetilde J_j$ вычисляются для всех реальных позиций; padding исключён. Перед расчётом проводится одна короткая проверка производной: один пользователь, последняя позиция, одно случайное направление, два шага центральной разности. На этом же пользователе проверяется совпадение входа по ID и embeddings.
+
+Для каждой из последних десяти позиций делаются пять случайных замен. Пул исключает фильмы исходной истории и target, seed = `42 + 1009 * user_index + 31 * position_index + repetition`. Метрики определены как
+
+$$
+a=\widetilde G(E+\Delta_j)-\widetilde G(E),\qquad
+p=\widetilde J_j(e'_j-e_j),\qquad
+\operatorname{error}=\frac{\|a-p\|_2}{\|a\|_2},\qquad
+\operatorname{cosine}=\frac{a^\top p}{\|a\|_2\|p\|_2}.
+$$
+
+Для направленных воздействий используются пять случайных единичных векторов и первый правый сингулярный вектор. Во всех случаях $\|\Delta e_j\|_2=1$. Знак сингулярного вектора фиксируется положительной координатой наибольшего модуля; проверяется одно положительное воздействие. Случайные направления генерируются с seed `42004 + 1009 * user_index + 31 * distance_from_end`. Единичное воздействие является конечным, поэтому его фактическая реакция может отличаться от локального прогноза SVD.
+
+Повторы сначала усредняются внутри пользователя, затем считаются простые средние по пользователям. Для ранних позиций в среднем участвуют только истории достаточной длины; число пользователей указано в сводке. Доверительные интервалы не рассчитываются.
+
+Для повторного расчёта используйте новый каталог:
+
+```powershell
+$env:PYTHONPATH = "$PWD/src"
+$OUT = "outputs/robustness/stage4_repeat"
+python -m generative_recommenders_pl.scripts.run_jacobian_predictivity --num-users 100 --output-dir "$OUT"
+python -m generative_recommenders_pl.scripts.plot_jacobian_predictivity --input-dir "$OUT"
+```
+
+Скрипты не перезаписывают существующие каталоги результатов и графиков. Сохранённый расчёт находится в `outputs/robustness/stage4/`; для чтения таблиц, правки заметки и сборки её PDF повторный запуск модели не нужен.
+
+| Файл в `outputs/robustness/stage4/` | Содержание |
+| --- | --- |
+| `run.json` | Параметры, выбранные пользователи, короткая проверка производной и число результатов |
+| `replacements.csv` | 5000 сравнений фактических и линейных изменений при замене фильма |
+| `direction_responses.csv` | 1200 откликов на единичные случайные и сингулярные направления |
+| `spectra.csv` | Первые десять сингулярных чисел центрированного Якобиана для двух последних позиций |
+| `right_singular_vectors.csv` | Координаты соответствующих десяти правых сингулярных векторов |
+| `sensitivity_by_position.csv` | Нормы $A_j$ и $\widetilde J_j$ по всем реальным позициям |
+| `plots/*_summary.csv` | Простые средние и число пользователей |
+| `plots/replacement_predictivity.png` | Изменения оценок, относительная ошибка и косинус для последних десяти позиций |
+| `plots/singular_values.png` | Первые десять сингулярных чисел для двух последних позиций |
+| `plots/direction_responses.png` | Отклики на случайные и первое сингулярное направления |
+| `plots/sensitivity_by_position.png` | Нормы $A_j$ и $\widetilde J_j$ по всей истории и последним десяти позициям |
+| `jacobian_predictivity_note.md` | Редактируемый исходник заметки с LaTeX-формулами |
+| `jacobian_predictivity_note.pdf` | PDF, собранный из Markdown в оформлении предыдущих отчётов |
+
+Полный расчёт содержит 5000 замен, 1200 единичных направленных воздействий и нормы для 10 098 реальных позиций. При замене последнего фильма средняя относительная ошибка линейного прогноза равна `0.8763`, косинус — `0.60473`; для предпоследнего — `0.78287` и `0.64774`. Ведущее сингулярное направление вызывает в среднем более сильное фактическое изменение, чем случайное той же нормы, но линейный прогноз его величины заметно завышен. Повышенная чувствительность к последнему фильму проявляется и во внутреннем состоянии, и в центрированных выходных оценках.
+
+Итоговая заметка «Анализ чувствительности модели HSTU» доступна в [PDF](outputs/robustness/stage4/jacobian_predictivity_note.pdf) и как [редактируемый Markdown с графиками](outputs/robustness/stage4/jacobian_predictivity_note.md). Метрики проверяются тестами в `tests/test_jacobian_predictivity.py`. Короткая проверка производной сохранена в `run.json`.
+
+Заметка редактируется вручную в `outputs/robustness/stage4/jacobian_predictivity_note.md`. Скрипт графиков создаёт только PNG и сводные CSV. После правок текста пересобрать PDF из Markdown можно из корня проекта:
+
+```powershell
+$env:PYTHONPATH = "$PWD/src"
+python -m generative_recommenders_pl.scripts.write_jacobian_note
+```
+
+Сборщик находится в `src/generative_recommenders_pl/scripts/write_jacobian_note.py` и использует существующий экспортёр предыдущих заметок для LaTeX и оформления. Доступны аргументы `--input PATH` и `--output PATH`. Повторный запуск модели для сборки PDF не требуется.
